@@ -158,10 +158,10 @@ reconstructions used these settings, on 512 × 512 positions and native
 
 | Setting | Value in the paper | scatterem call |
 |---|---|---|
-| Data | flat-field corrected counts; bright-field disk centred; descan removed; detector axes point-inverted (k to -k) | your preprocessing, then `from_scan` |
+| Data | flat-field corrected counts; bright-field disk centred; descan removed; detector axes point-inverted (k to -k) | `prepare_scan_cache`, then `from_scan` |
 | Model grid | 288 px far field, the 192 px detector in its centre | `from_scan(..., model_grid=288)` |
 | Detector mask | measured pixels only; the needle shadow of the device has zero weight | `detector_mask=`, with `ray_band_mask` for the shadow |
-| Seed | an aperture from a first estimate on every second scan position, 96 % of the power in mode 0 | `probe_stack_from_aperture(aperture, 192, pmodes, 0.96)` |
+| Seed | an aperture from the bright-field shifts on every second scan position, 96 % of the power in mode 0 | `freeform_seed_from_scan`, then `probe_stack_from_aperture(aperture, 192, pmodes, 0.96)` |
 | Modes | 9: 8 physical and 1 free | `expand_modes(9, mode0_frac=0.96)`, or a 9-mode seed |
 | Passes | end a: 40 passes with one mode at batch 128, then 150 passes with 9 modes at batch 512; end b: 150 passes with 9 modes at batch 512 | `model.batches(...)`, `n_iter=` |
 | Probe support | aperture-plane field set to zero outside the measured detector area and in the needle shadow, power kept | `PlanarConstraints(aperture_support=measured_bbox_support(...))` |
@@ -171,14 +171,17 @@ reconstructions used these settings, on 512 × 512 positions and native
 
 With these settings, the public code gave the same purity and mean OAM as the
 paper's production code, within the run-to-run spread of each, on the same
-measured scan. The seed of the paper came from a first-estimate step that is
-not part of scatterem. For a vortex, a flat-phase disk is a poor seed: on
-scan 1074 of the paper, its one-mode solve reached only +12.3 ħ of the
-+20 ħ. The notebook `notebooks/mems_vortex_scan1074.py` measures a seed
-from the shifts of the virtual bright-field images
-(`pairwise_relative_shifts`, `synchronize_shifts`) and integrates the
-aperture phase from them. It runs the whole recipe on a crop of that scan
-(see the [Example gallery](gallery.md)).
+measured scan. For a vortex, a flat-phase disk is a poor seed: on scan 1074
+of the paper, its one-mode solve reached only +12.3 ħ of the +20 ħ. The seed
+of the paper comes from stage 1, `freeform_seed_from_scan`
+(`scatterem.reconstruction.ptychography.direct`). It measures the shifts of
+the virtual bright-field images, fits a free-form aperture phase to them and
+returns the seed aperture. `scatterem.data.scan_cache.prepare_scan_cache`
+makes the input of both stages from a raw Dectris scan. The scripts in
+`experiments/mems_vortex/` run a measured scan of the paper from the raw files
+to the purity and the OAM spectrum, with the paper's settings. The notebook
+`notebooks/mems_vortex_scan1074.py` runs the whole recipe on a crop of
+scan 1074 (see the [Example gallery](gallery.md)).
 
 Two rules from the paper's controls with simulated data:
 

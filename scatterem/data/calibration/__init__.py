@@ -25,6 +25,9 @@ the pipeline, each stage importing only the one before it:
     _rotation_sign.py    the 180° test
     _rotation_fused.py   the optional Triton evaluation of the objective
 
+:mod:`.detector_ellipse` (:func:`fit_detector_ellipse`) fits the bright-field
+disk as an ellipse, for the detector warp of :mod:`scatterem.data.detector_warp`
+and the disk centre of :func:`scatterem.data.scan_cache.prepare_scan_cache`.
 
 The matplotlib figures of the CoM fields and of the rotation search are not
 here: they are :mod:`scatterem.vis.rotation_figures`, since this data-layer
@@ -60,12 +63,17 @@ from ._surfaces import fit_2D as fit_2D
 from ._surfaces import parabola as parabola
 from ._surfaces import plane as plane
 
+# The detector-ellipse fit.
+from .detector_ellipse import DetectorEllipse as DetectorEllipse
+from .detector_ellipse import fit_detector_ellipse as fit_detector_ellipse
 
 __all__ = [
+    "DetectorEllipse",
     "RotationSearch",
     "ScanRotation",
     "bezier_two",
     "fit_2D",
+    "fit_detector_ellipse",
     "find_scan_rotation",
     "fit_origin",
     "parabola",

@@ -386,6 +386,108 @@ fails when a public module exports a name that this page does not show.
 
 ```
 
+## Stage 1 of mixed-state ptychography
+
+Stage 1 of the MEMS vortex-probe reconstruction: the seed aperture from the
+bright-field shifts of a scan, the detector-ellipse fit of the bright-field
+disk, and the streamed preprocessing of a raw Dectris scan into the cache
+that both stages read.
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.ptychography.direct
+
+.. autosummary::
+   :nosignatures:
+
+   freeform_seed_from_scan
+   FreeformSeedConfig
+   FreeformSeed
+   pairwise_bright_field_shifts
+   point_invert_detector
+
+.. raw:: html
+
+   <span id="freeform_seed_from_scan"></span>
+
+.. autofunction:: freeform_seed_from_scan
+
+.. raw:: html
+
+   <span id="freeformseedconfig"></span>
+
+.. autoclass:: FreeformSeedConfig
+   :no-members:
+
+.. raw:: html
+
+   <span id="freeformseed"></span>
+
+.. autoclass:: FreeformSeed
+   :no-members:
+
+.. raw:: html
+
+   <span id="pairwise_bright_field_shifts"></span>
+
+.. autofunction:: pairwise_bright_field_shifts
+
+.. raw:: html
+
+   <span id="point_invert_detector"></span>
+
+.. autofunction:: point_invert_detector
+
+.. currentmodule:: scatterem.data.calibration
+
+.. autosummary::
+   :nosignatures:
+
+   fit_detector_ellipse
+   DetectorEllipse
+
+.. raw:: html
+
+   <span id="fit_detector_ellipse"></span>
+
+.. autofunction:: fit_detector_ellipse
+
+.. raw:: html
+
+   <span id="detectorellipse"></span>
+
+.. autoclass:: DetectorEllipse
+   :no-members:
+
+.. currentmodule:: scatterem.data.scan_cache
+
+.. autosummary::
+   :nosignatures:
+
+   prepare_scan_cache
+   ScanCacheConfig
+   read_dectris_master
+
+.. raw:: html
+
+   <span id="prepare_scan_cache"></span>
+
+.. autofunction:: prepare_scan_cache
+
+.. raw:: html
+
+   <span id="scancacheconfig"></span>
+
+.. autoclass:: ScanCacheConfig
+   :no-members:
+
+.. raw:: html
+
+   <span id="read_dectris_master"></span>
+
+.. autofunction:: read_dectris_master
+
+```
+
 ## Second-order ptychography
 
 ```{eval-rst}

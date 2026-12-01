@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "scatterem==0.5.0",
+#     "scatterem==0.5.1",
 #     "marimo==0.25.2",
 #     "h5py>=3.10",
 #     "hdf5plugin>=4.4",
@@ -73,14 +73,15 @@ def _(mo):
 
     The data file (4.7 GB) downloads on first use, and the notebook checks
     its sha256. To use a local copy, set `MEMS_VORTEX_FILE` to its path.
-    With the default controls, the run took 12.4 minutes on an RTX PRO 6000
-    (the GPU of molab) with the file already on disk, and used 19.5 GiB
-    of GPU memory. The download adds its own time.
+    With the default controls, the run took 30 minutes on an RTX A6000
+    with the file already on disk, and used 39.4 GiB of GPU memory (stage 1
+    holds every second position of the whole scan, 9.7 GiB). The download
+    adds its own time.
 
     ## What to look at
 
     - Section 4: the stage-1 aperture already carries most of the vortex
-      winding. Its mean OAM is about +15 ħ, measured from the data alone.
+      winding. Its mean OAM is about +13 ħ, measured from the data alone.
     - Section 5: the one-mode refinement moves the mean OAM to about +20 ħ.
     - Section 7: the nine-mode state. The mean OAM is the robust
       measurement. The purity is an output of these settings (see below).
@@ -95,21 +96,15 @@ def _(mo):
     GH200 GPU. Its result for this scan is purity 0.1535 and mean OAM
     +20.46 ħ (end a; end b: 0.1587 and +20.46 ħ; Fig. 3 of the paper).
     This notebook differs
-    in four ways:
+    in three ways:
 
-    1. **Crop.** It uses a central crop of the scan (default 128 × 128
+    1. **Crop.** Stage 2 uses a central crop of the scan (default 128 × 128
        positions, 1/16 of the scan).
     2. **Nine-mode passes.** It uses 20 nine-mode passes, not 150.
     3. **One-mode passes.** It uses 120 one-mode passes, not 40. On the
        crop, the mean OAM of the one-mode probe still rises after 40
        passes (+19.0 ħ at 40, +20.0 ħ at 120, inner-ring sorter), and a
        one-mode pass costs about one tenth of a nine-mode pass.
-    4. **Seed.** The paper's first aperture came from research code that
-       is not part of scatterem. Section 4 replaces it with a short
-       bright-field shift measurement written in this notebook. A
-       flat-phase disk is a poor seed: after 120 one-mode passes its mean
-       OAM was only +12.3 ħ (loss 0.249, against 0.222 from the stage-1
-       seed).
 
     The paper's controls with simulated data showed that the mean OAM is
     a measurement (within 2 %). Purity recovery needs a strongly
@@ -118,8 +113,12 @@ def _(mo):
     number of passes. Thus expect a mean OAM near the paper's value and a
     purity that is much higher than 0.15. The
     purity falls slowly with the nine-mode passes, and a crop has fewer
-    solver steps per pass than the full scan. Measured on the same data
-    (RTX PRO 6000; the times are for the solve only):
+    solver steps per pass than the full scan. The table was measured on
+    the same data (RTX PRO 6000; the times are for the solve only) with an
+    earlier seed of this notebook, a bright-field shift integration of its
+    own. With the current seed (`freeform_seed_from_scan`), two runs of the
+    default row gave purity 0.751 and 0.831, and +19.85 and +19.89 ħ (inner
+    rings).
 
     | Crop | One-mode passes | Nine-mode passes | Purity | Mean OAM, inner rings (ħ) | Solve time |
     |---|---|---|---|---|---|
@@ -134,10 +133,13 @@ def _(mo):
     The column "inner rings" comes from an interim sorter: 4× interpolation,
     rings 4 to 39 px, no astigmatism removal. On the paper's probes it gives
     +20.38 ħ. Section 7 uses the sorter of the paper (Section V E), with
-    rings over the whole aperture and the astigmatism removed. With it, the
-    default run gave mean OAM +19.68 ħ and purity 0.815; two repeats
-    with the same settings (one with a different batch partition) gave
-    +19.74 and +19.78 ħ (purity 0.819 and 0.816). The paper's probes give
+    rings over the whole aperture and the astigmatism removed. With it, two
+    runs with the default controls gave mean OAM +19.32 and +19.59 ħ, and
+    purity 0.751 and 0.831: the seed is the same in both, and the solve on
+    the GPU is not deterministic. With the earlier seed the default run gave
+    +19.68 ħ and purity 0.815, and two repeats with the same settings (one
+    with a different batch partition) gave +19.74 and +19.78 ħ (purity
+    0.819 and 0.816). The paper's probes give
     +20.46 ħ with this sorter. A smaller crop gives a lower mean OAM; a
     larger crop gives a lower purity. More nine-mode passes lower the
     purity but do not move the mean OAM.
@@ -403,7 +405,12 @@ def _(
     wavelength_A,
 ):
     def load_scan(path, crop, device="cuda"):
-        """Corrected, centred, point-inverted patterns of the central crop."""
+        """Corrected, centred, point-inverted patterns of the central crop.
+
+        Also returns every second position of the whole scan, prepared the
+        same way but not point-inverted: the input of stage 1, as in the
+        paper's runs.
+        """
         t0 = time.time()
         f = h5py.File(path, "r")
         data = f["data"]
@@ -436,7 +443,8 @@ def _(
         fillt = torch.as_tensor(fill[bad], dtype=torch.float32, device=device)
         # Steps 2 and 3: row flip, disk fit.
         cy, cx, radius = fit_disk(np.where(bad, fill, mean)[::-1])
-        # Step 4: COM over all positions; keep the crop.
+        # Step 4: COM over all positions; keep the crop and every second
+        # position of the whole scan.
         yy, xx = torch.meshgrid(
             torch.arange(h, device=device, dtype=torch.float32),
             torch.arange(w, device=device, dtype=torch.float32),
@@ -446,6 +454,7 @@ def _(
         com = torch.empty(ns, nx, 2, device=device, dtype=torch.float64)
         c0 = (ns - crop) // 2
         cube = torch.empty((crop, crop, h, w), dtype=torch.float32, device=device)
+        half = torch.empty((ns // 2, nx // 2, h, w), dtype=torch.float32, device=device)
         for iy in range(ns):
             c = row(iy)
             c[:, badt] = fillt
@@ -456,6 +465,8 @@ def _(
             com[iy, :, 1] = (b * xx).sum((1, 2)) / t
             if c0 <= iy < c0 + crop:
                 cube[iy - c0] = c[c0 : c0 + crop]
+            if iy % 2 == 0:
+                half[iy // 2] = c[::2]
         f.close()
         iy_, ix_ = np.meshgrid(np.arange(ns), np.arange(nx), indexing="ij")
         a = np.stack([iy_.ravel(), ix_.ravel(), np.ones(iy_.size)], 1)
@@ -468,34 +479,44 @@ def _(
         y0, x0 = int(round(cy - h // 2)), int(round(cx - w // 2))
         pad = max(0, -y0, -x0, y0, x0)
         frac = np.array([y0 + h // 2 - cy, x0 + w // 2 - cx])
-        shift = torch.as_tensor(
-            -plane[c0 : c0 + crop, c0 : c0 + crop].reshape(-1, 2) + frac,
-            dtype=torch.float32,
-            device=device,
-        )
         ky = torch.fft.fftfreq(h, device=device)[:, None]
         kx = torch.fft.fftfreq(w, device=device)[None, :]
-        flat = cube.view(-1, h, w)
-        for j in range(0, flat.shape[0], 2048):
-            s = shift[j : j + 2048]
-            ramp = torch.exp(
-                -2j * torch.pi * (s[:, 0, None, None] * ky + s[:, 1, None, None] * kx)
+
+        def centre(patterns, part, invert):
+            """Step 5 (and 6 if ``invert``) in place; ``part``: their plane."""
+            shift = torch.as_tensor(
+                -part.reshape(-1, 2) + frac, dtype=torch.float32, device=device
             )
-            c = torch.fft.ifft2(
-                torch.fft.fft2(flat[j : j + 2048]) * ramp
-            ).real.clamp_min(0)
-            c = torch.nn.functional.pad(c, (pad, pad, pad, pad))
-            c = c[:, y0 + pad : y0 + pad + h, x0 + pad : x0 + pad + w]
-            # Step 6: point inversion k -> -k about pixel h // 2.
-            flat[j : j + 2048] = torch.roll(torch.flip(c, dims=(1, 2)), (1, 1), (1, 2))
+            flat = patterns.view(-1, h, w)
+            for j in range(0, flat.shape[0], 2048):
+                s = shift[j : j + 2048]
+                ramp = torch.exp(
+                    -2j
+                    * torch.pi
+                    * (s[:, 0, None, None] * ky + s[:, 1, None, None] * kx)
+                )
+                c = torch.fft.ifft2(
+                    torch.fft.fft2(flat[j : j + 2048]) * ramp
+                ).real.clamp_min(0)
+                c = torch.nn.functional.pad(c, (pad, pad, pad, pad))
+                c = c[:, y0 + pad : y0 + pad + h, x0 + pad : x0 + pad + w]
+                # Step 6: point inversion k -> -k about pixel h // 2.
+                if invert:
+                    c = torch.roll(torch.flip(c, dims=(1, 2)), (1, 1), (1, 2))
+                flat[j : j + 2048] = c
+
+        centre(cube, plane[c0 : c0 + crop, c0 : c0 + crop], invert=True)
+        centre(half, plane[::2, ::2], invert=False)
         print(
             f"disk centre ({cy:.2f}, {cx:.2f}) px, radius {radius:.2f} px; "
             f"descan peak-to-peak {np.ptp(plane[..., 0]):.2f} / {np.ptp(plane[..., 1]):.2f} px; "
             f"{time.time() - t0:.0f} s"
         )
-        return cube, radius, plane
+        return cube, half, radius, plane
 
-    intensities, disk_radius, descan_plane = load_scan(data_file, int(settings["crop"]))
+    intensities, stage1_patterns, disk_radius, descan_plane = load_scan(
+        data_file, int(settings["crop"])
+    )
     print(
         f"patterns {tuple(intensities.shape)}, "
         f"{intensities.numel() * 4 / 2**30:.1f} GiB on the GPU, "
@@ -505,7 +526,7 @@ def _(
     print(
         f"dk from the disk fit {_dk_fit:.6f} 1/A; the card gives {acq['dk_invA'][0]} 1/A"
     )
-    return descan_plane, disk_radius, intensities
+    return descan_plane, disk_radius, intensities, stage1_patterns
 
 
 @app.cell
@@ -523,24 +544,26 @@ def _(mo):
     widened by 2 px; a constraint sets the probe's aperture plane to zero
     outside it after each pass.
 
-    **Stage 1.** Each detector pixel inside the bright-field disk gives a
-    virtual bright-field image. For a weak object, the image of pixel
-    $\mathbf{k}$ is the object shifted by $\nabla\chi(\mathbf{k}) / 2\pi$,
-    with $\chi$ the aperture phase. The cell measures these shifts on a
-    2 × 2-binned detector: it registers each pair of neighbour images
+    **Stage 1.** The stage 1 of the paper,
+    `freeform_seed_from_scan`. Each detector pixel inside the bright-field
+    disk gives a virtual bright-field image. For a weak object, the image
+    of pixel $\mathbf{k}$ is the object shifted by
+    $\nabla\chi(\mathbf{k}) / 2\pi$, with $\chi$ the aperture phase. The
+    function registers each pair of neighbour images
     (`pairwise_relative_shifts`) and solves for one shift per image
-    (`synchronize_shifts`). A Gaussian low pass (5 scan steps) keeps the
-    object frequencies for which the shift model holds near a vortex core.
-    Then a least-squares integration gives $\chi$ on the disk without the
-    needle band and without a 2-pixel core. That domain is simply
-    connected, so a vortex winding shows up as a jump of $\chi$ across the
-    band; no charge is assumed. The shift-to-gradient map
-    $\nabla\chi = -2\pi\,\Delta r\,\Delta k\,b\,R(\theta)\,\mathbf{s}$
-    (scan step $\Delta r$, detector pixel $\Delta k$, binning $b$, scan
-    rotation $\theta$) was checked on data simulated with the same forward
-    model: for a planted charge-20 vortex it returned a seed with a mean
-    OAM of +15.4 ħ (truth +18.4 ħ; both with the inner-ring sorter of the
-    introduction).
+    (`synchronize_shifts`, with Huber reweighting), first on 2 × 2 blocks of
+    detector pixels, then on the native pixels. One linear least-squares
+    solve then fits $\chi$ as a polar cubic B-spline with a curvature
+    prior. The polar origin is the bright-field centroid, and the seam of
+    the spline lies on the needle. The band of the needle is out of the
+    fit, so the fitted domain is simply connected: a vortex winding shows
+    up only as the jump of $\chi$ across the seam (the printed seam
+    winding, per radial ring). No charge is assumed. The seed of stage 2 is
+    the disk amplitude times $e^{i\chi}$, point-inverted like the data. As
+    in the paper's runs, stage 1 uses every second position of the whole
+    scan (256 × 256 positions), not the crop: on a small crop, the bright
+    centre of the mean pattern puts part of the disk below the
+    bright-field threshold.
     """)
     return
 
@@ -595,7 +618,6 @@ def _(acq, disk_radius, intensities, np, torch):
         MODEL_GRID,
         ROTATION,
         band_half_width,
-        chop,
         detector_mask,
         mean_pattern,
         needle_deg,
@@ -604,128 +626,40 @@ def _(acq, disk_radius, intensities, np, torch):
 
 
 @app.cell
-def _(math, np, torch):
-    import scipy.sparse as sp
-    from scipy.ndimage import map_coordinates as _map_coordinates
-    from scipy.sparse.linalg import lsqr
-
-    from scatterem.utils.subpixel import (
-        make_neighbor_pairs,
-        pairwise_relative_shifts,
-        synchronize_shifts,
-    )
-
-    def bf_shifts(arr, exclude, b=2, thr=0.3, lowpass=5.0):
-        """Shift (scan px) of the virtual BF image of each binned BF pixel."""
-        ny, nx, m, _ = arr.shape
-        n = m // b
-        mean = arr.mean((0, 1)).reshape(n, b, n, b).sum((1, 3))
-        ex = exclude.reshape(n, b, n, b).any(3).any(1)
-        inds = torch.argwhere((mean / mean.max() > thr) & ~ex)
-        vbf = torch.empty((len(inds), ny, nx), device=arr.device)
-        for i in range(ny):
-            binned = arr[i].reshape(nx, n, b, n, b).sum((2, 4))
-            vbf[:, i] = binned[:, inds[:, 0], inds[:, 1]].T
-        vbf -= vbf.mean((1, 2), keepdim=True)
-        g = torch.fft.fft2(vbf, norm="ortho")
-        del vbf
-        qy = torch.fft.fftfreq(ny, device=arr.device)[:, None]
-        qx = torch.fft.fftfreq(nx, device=arr.device)[None, :]
-        g *= torch.exp(-2 * (math.pi * lowpass) ** 2 * (qy**2 + qx**2))
-        pairs = make_neighbor_pairs(inds.cpu(), 8).to(arr.device)
-        d = pairwise_relative_shifts(g, pairs, 10)
-        t = synchronize_shifts(len(inds), pairs, d.double(), n_irls=3)
-        return inds.cpu().numpy(), (t - t.mean(0)).float().cpu().numpy()
-
-    def integrate_phase(coords, grad, centre, cut_deg, cut_half_width, r_core=2.0):
-        """Least-squares phase from its gradient on a cut, simply connected domain."""
-        sn, cs = math.sin(math.radians(cut_deg)), math.cos(math.radians(cut_deg))
-        dy, dx = coords[:, 0] - centre[0], coords[:, 1] - centre[1]
-        in_cut = (np.abs(dy * cs - dx * sn) <= cut_half_width) & (
-            dy * sn + dx * cs >= 0
-        )
-        keep = ~in_cut & (np.hypot(dy, dx) > r_core)
-        index = {tuple(c): i for i, c in enumerate(coords.tolist())}
-        rows, cols, vals, rhs = [], [], [], []
-        for i, c in enumerate(coords.tolist()):
-            if not keep[i]:
-                continue
-            for d in ((1, 0), (0, 1)):
-                j = index.get((c[0] + d[0], c[1] + d[1]))
-                if j is None or not keep[j]:
-                    continue
-                e = len(rhs)
-                rows += [e, e]
-                cols += [j, i]
-                vals += [1.0, -1.0]
-                rhs.append(0.5 * ((grad[i] + grad[j]) * d).sum())
-        n = len(coords)
-        a = sp.csr_matrix((vals, (rows, cols)), shape=(len(rhs), n))
-        gauge = sp.csr_matrix(
-            (keep / keep.sum(), (np.zeros(n), np.arange(n))), shape=(1, n)
-        )
-        phi = lsqr(sp.vstack([a, gauge]), np.append(rhs, 0.0), atol=1e-10, btol=1e-10)[
-            0
-        ]
-        return phi, keep
-
-    def phasor_on_grid(coords, phi, keep, b, m):
-        """exp(i phi) of the binned pixels, interpolated to the native m x m grid."""
-        n = m // b
-        z = np.zeros((n, n), np.complex128)
-        w = np.zeros((n, n))
-        z[coords[keep, 0], coords[keep, 1]] = np.exp(1j * phi[keep])
-        w[coords[keep, 0], coords[keep, 1]] = 1.0
-        u = (np.arange(m) + 0.5) / b - 0.5
-        yy, xx = np.meshgrid(u, u, indexing="ij")
-        zi = _map_coordinates(z.real, [yy, xx], order=1) + 1j * _map_coordinates(
-            z.imag, [yy, xx], order=1
-        )
-        wi = _map_coordinates(w, [yy, xx], order=1)
-        return np.exp(1j * np.angle(zi)), wi > 0.5
-
-    return bf_shifts, integrate_phase, phasor_on_grid
-
-
-@app.cell
 def _(
     DK,
     DR,
     ROTATION,
     band_half_width,
-    bf_shifts,
-    chop,
-    fit_disk,
-    integrate_phase,
-    intensities,
-    math,
-    mean_pattern,
     needle_deg,
     np,
-    phasor_on_grid,
+    stage1_patterns,
     time,
+    torch,
 ):
+    from scatterem.reconstruction.ptychography.direct import (
+        FreeformSeedConfig,
+        freeform_seed_from_scan,
+        point_invert_detector,
+    )
+
     _t0 = time.perf_counter()
-    _b, _m = 2, intensities.shape[-1]
-    bf_coords, bf_shift_px = bf_shifts(intensities, chop, b=_b)
-    _c = 2 * math.pi * DR * DK * _b
-    _t = math.radians(ROTATION)
-    _A = -_c * np.array([[math.cos(_t), -math.sin(_t)], [math.sin(_t), math.cos(_t)]])
-    _mp = mean_pattern.cpu().numpy()
-    seed_cy, seed_cx, seed_r = fit_disk(_mp)
-    _centre = ((seed_cy - (_b - 1) / 2) / _b, (seed_cx - (_b - 1) / 2) / _b)
-    _phi, _keep = integrate_phase(
-        bf_coords, bf_shift_px @ _A, _centre, needle_deg, band_half_width / _b + 1
+    # Stage 1 works on every second position of the whole scan (scan step
+    # 2 DR), in the frame before the point inversion. The inversion turns the
+    # needle azimuth by 180 degrees.
+    stage1 = freeform_seed_from_scan(
+        stage1_patterns,
+        DK,
+        2 * DR,
+        ROTATION,
+        (needle_deg + 360.0) % 360.0 - 180.0,
+        FreeformSeedConfig(band_half_width=band_half_width),
     )
-    _z, _ok = phasor_on_grid(bf_coords, _phi, _keep, _b, _m)
-    _yy, _xx = np.indices(_mp.shape)
-    _disk = (
-        (np.hypot(_yy - seed_cy, _xx - seed_cx) < seed_r) & ~chop.cpu().numpy() & _ok
-    )
-    seed_aperture = (_disk * _z).astype(np.complex64)
+    torch.cuda.empty_cache()
+    seed_aperture = point_invert_detector(stage1.seed_aperture()).cpu().numpy()
     print(
-        f"stage 1: {len(bf_coords)} binned BF pixels, rms shift "
-        f"{np.sqrt((bf_shift_px**2).sum(1).mean()):.1f} scan steps, "
+        f"stage 1: {len(stage1.shifts)} BF pixels, fit rms {stage1.fit_rms:.2f} A, "
+        f"seam winding {np.round(stage1.seam_winding.cpu().numpy(), 2)}, "
         f"{time.perf_counter() - _t0:.1f} s"
     )
     return (seed_aperture,)
@@ -879,8 +813,9 @@ def _(np):
 def _(mo):
     mo.md(r"""
     The figure shows the mean pattern after the corrections (log scale),
-    the detector mask, and the stage-1 aperture: its amplitude is the disk
-    without the needle band, its phase is the integrated $\chi$ (wrapped).
+    the detector mask, and the stage-1 aperture: its amplitude is the mean
+    pattern without the needle band, its phase is the fitted $\chi$
+    (wrapped).
     """)
     return
 

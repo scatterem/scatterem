@@ -3,7 +3,9 @@ aberration/rotation calibration.
 
 This file re-exports the functions, and the
 :func:`~scatterem.reconstruction.run` configs of the single-plane SSB runner
-(``_run``) and the aberration fit (``_aberration_run``).
+(``_run``) and the aberration fit (``_aberration_run``). The free-form phase
+fit and the seed aperture from bright-field shifts (``_freeform_*``) are the
+first stage of the MEMS vortex-probe reconstruction.
 
 Names are re-exported with the redundant-alias idiom, and the module-level
 tunables are served by ``__getattr__`` rather than copied, so that
@@ -35,6 +37,21 @@ from ._common import _resolve_upsample_int as _resolve_upsample_int
 from ._common import _resolve_vbf as _resolve_vbf
 from ._config import _MIN_HALFSPLIT_PIXELS as _MIN_HALFSPLIT_PIXELS
 from ._config import enable_chunk_sum_first as enable_chunk_sum_first
+from ._freeform_aperture import FreeformAperture as FreeformAperture
+from ._freeform_aperture import (
+    complex_aperture_from_bright_field_shifts as complex_aperture_from_bright_field_shifts,
+)
+from ._freeform_chi import FreeformChiFit as FreeformChiFit
+from ._freeform_chi import (
+    fit_freeform_chi_to_bright_field_shifts as fit_freeform_chi_to_bright_field_shifts,
+)
+from ._freeform_seed import FreeformSeed as FreeformSeed
+from ._freeform_seed import FreeformSeedConfig as FreeformSeedConfig
+from ._freeform_seed import freeform_seed_from_scan as freeform_seed_from_scan
+from ._freeform_seed import (
+    pairwise_bright_field_shifts as pairwise_bright_field_shifts,
+)
+from ._freeform_seed import point_invert_detector as point_invert_detector
 from ._gamma_weighting import DEFAULT_WIENER_ALPHA as DEFAULT_WIENER_ALPHA
 from ._gamma_weighting import GammaWeighting as GammaWeighting
 from ._gamma_weighting import (

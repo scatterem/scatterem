@@ -9,7 +9,7 @@ runs it on a GPU:
 2. Switch on the GPU in the notebook specs.
 3. Run all cells.
 
-Each notebook installs `scatterem==0.5.0` from PyPI (the PEP 723 header of the
+Each notebook installs `scatterem==0.5.1` from PyPI (the PEP 723 header of the
 file), so you need no account, token or local install. Each notebook explains
 what it shows, what to look at, and how its numbers differ from the paper. Its
 controls (sliders, switches and menus) change the calculation. The image of a
@@ -108,11 +108,11 @@ preprocessing, a seed from bright-field shifts, a one-mode then a nine-mode
 solve, the purity, the OAM spectrum and the OAM density matrix.
 +++
 [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/scatterem/scatterem/blob/main/notebooks/mems_vortex_scan1074.py)
-`mems_vortex_scan1074.py` · 12.4 min · GPU 19.5 GiB · download 4.7 GB
+`mems_vortex_scan1074.py` · 12.6 min · GPU 39.4 GiB · download 4.7 GB
 :::
 
 :::{grid-item-card} Synthetic vortex state
-:link: https://github.com/scatterem/scatterem/blob/v0.5.0/examples/vortex_secant_gd.py
+:link: https://github.com/scatterem/scatterem/blob/v0.5.1/examples/vortex_secant_gd.py
 
 A script, not a notebook: a two-mode vortex probe on a weak phase object,
 reconstructed with `secant_gd`, one mode then three. It runs on a CPU in a
@@ -207,7 +207,7 @@ We measured the runtime and the peak GPU memory on an NVIDIA RTX PRO 6000
 (96 GB), the GPU of molab, with `scatterem` 0.4.1 (2026-11-10). The runtime is
 the wall time of the whole notebook, with the default controls, from the
 Python start to the last cell (the mixed-state notebook: from its GPU check to
-the last cell, with `scatterem` 0.5.0). It includes the imports and the
+the last cell, with `scatterem` 0.5.1). It includes the imports and the
 first-use compilation of the GPU kernels. It does not include the installation
 on molab or the dataset download (the data were already on disk). The peak
 memory is `torch.cuda.max_memory_allocated` at the end of the notebook; every

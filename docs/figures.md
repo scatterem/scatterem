@@ -4,9 +4,9 @@ The scripts are in this repository, not in the PyPI package. Clone the
 repository at the release tag and install the same release from PyPI:
 
 ```bash
-git clone --branch v0.5.0 https://github.com/scatterem/scatterem
+git clone --branch v0.5.1 https://github.com/scatterem/scatterem
 cd scatterem
-pip install scatterem==0.5.0
+pip install scatterem==0.5.1
 ```
 
 Four scripts under `experiments/ff_stem/`, one per specimen. Each downloads its
@@ -55,7 +55,7 @@ reconstruction, and it exercises the whole pipeline.
 
 Each script has an interactive marimo notebook in `notebooks/`. molab, the
 free hosted notebook service of marimo, opens it from GitHub. Switch on the
-GPU in the notebook specs. The notebook installs `scatterem` 0.5.0, downloads
+GPU in the notebook specs. The notebook installs `scatterem` 0.5.1, downloads
 the dataset (Hugging Face mirror, Zenodo as fallback) and runs the calls of the script with the parameters
 of the script. With the default controls, its three images are the images
 that the script saves. The controls change the fusion: the number of

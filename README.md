@@ -66,9 +66,9 @@ The scripts are in this repository, not in the PyPI package. Clone the
 repository at the release tag and install the same release from PyPI:
 
 ```bash
-git clone --branch v0.5.0 https://github.com/scatterem/scatterem
+git clone --branch v0.5.1 https://github.com/scatterem/scatterem
 cd scatterem
-pip install scatterem==0.5.0
+pip install scatterem==0.5.1
 ```
 
 Each script downloads its dataset on the first run from the
