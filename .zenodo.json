@@ -1,8 +1,8 @@
 {
   "upload_type": "software",
   "title": "scatterem",
-  "version": "0.5.1",
-  "description": "<p>scatterem provides four published methods that share a scattering-matrix substrate.</p><p><strong>Reconstruction (FF-STEM).</strong> Direct (single-side-band) ptychography, tilt-corrected dark-field imaging, and their SSNR-weighted Wiener fusion for 4D-STEM data, giving images with both low-frequency contrast and high-frequency detail.</p><p><strong>Core-loss STEM-EELS simulation (BiP-PRISM).</strong> Transition-potential multislice and PRISM, including the bi-partitioned BiP-PRISM algorithm: both the probe-forming scattering matrix and the transposed detector matrix are computed on a sparse hex-ring parent set and reconstructed by natural-neighbour interpolation on a small window around the ionised atom. This makes full-resolution elemental mapping, energy-filtered four-dimensional datasets and momentum-resolved output reachable within a single GPU's memory.</p><p><strong>Elastic PRISM.</strong> 4D-STEM simulation with plane-wave and beam-partitioned scattering matrices, and a thin driver that runs the elastic and the core-loss simulations from one structure.</p><p><strong>Mixed-state ptychography.</strong> A 2D model with a mixed-state probe, solved by second-order minibatch solvers, with probe-gauge removal and orbital angular momentum diagnostics of the probe modes.</p>",
+  "version": "0.6.0",
+  "description": "<p>scatterem provides five published methods that share a scattering-matrix substrate.</p><p><strong>Reconstruction (FF-STEM).</strong> Direct (single-side-band) ptychography, tilt-corrected dark-field imaging, and their SSNR-weighted Wiener fusion for 4D-STEM data, giving images with both low-frequency contrast and high-frequency detail.</p><p><strong>Core-loss STEM-EELS simulation (BiP-PRISM).</strong> Transition-potential multislice and PRISM, including the bi-partitioned BiP-PRISM algorithm: both the probe-forming scattering matrix and the transposed detector matrix are computed on a sparse hex-ring parent set and reconstructed by natural-neighbour interpolation on a small window around the ionised atom. This makes full-resolution elemental mapping, energy-filtered four-dimensional datasets and momentum-resolved output reachable within a single GPU's memory.</p><p><strong>Elastic PRISM.</strong> 4D-STEM simulation with plane-wave and beam-partitioned scattering matrices, and a thin driver that runs the elastic and the core-loss simulations from one structure.</p><p><strong>Mixed-state ptychography.</strong> A 2D model with a mixed-state probe, solved by second-order minibatch solvers, with probe-gauge removal and orbital angular momentum diagnostics of the probe modes.</p><p><strong>Automated crystal orientation mapping (ACOM).</strong> Orientation mapping from sparse Bragg peak lists by analytic azimuthal-harmonic correlation against kinematic templates, with sub-grid orientation refinement, for precession and non-precession 4D-STEM and for 4D-STEM in the SEM.</p>",
   "creators": [
     {
       "name": "You, Shengbo",
@@ -15,6 +15,10 @@
     },
     {
       "name": "Shao, Sihan",
+      "affiliation": "Friedrich-Alexander-Universitat Erlangen-Nurnberg, Erlangen, Germany"
+    },
+    {
+      "name": "Wu, Mingjian",
       "affiliation": "Friedrich-Alexander-Universitat Erlangen-Nurnberg, Erlangen, Germany"
     },
     {
@@ -38,9 +42,18 @@
     "electron microscopy",
     "GPU",
     "mixed-state ptychography",
-    "orbital angular momentum"
+    "orbital angular momentum",
+    "automated crystal orientation mapping",
+    "ACOM",
+    "Bragg peaks"
   ],
   "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "10.48550/arXiv.2612.06060",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
     {
       "relation": "isSupplementTo",
       "identifier": "10.1002/advs.76620",
@@ -70,6 +83,12 @@
       "identifier": "arXiv:2607.00756",
       "scheme": "arxiv",
       "resource_type": "publication-preprint"
+    },
+    {
+      "relation": "isSupplementedBy",
+      "identifier": "10.5281/zenodo.24772846",
+      "scheme": "doi",
+      "resource_type": "software"
     }
   ]
 }

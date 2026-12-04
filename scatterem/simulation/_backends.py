@@ -36,11 +36,41 @@ EELS_WALK_GRAPH = register_backend(
     )
 )
 
+#: Kinematic peak intensities (``kinematic_fused``): Warp for
+#: float32 CUDA, hard gate, single beam; else the eager torch chain.
+MULTISCAN_KINEMATIC = register_backend(
+    Backend(
+        name="multiscan_kinematic",
+        impls=("warp", "torch"),
+        accepts={
+            "warp": (
+                "scatterem.simulation.kinematic.kinematic_fused:"
+                "kinematic_fused_warp_supported",
+            )
+        },
+    )
+)
 
 
 
 
 
+#: The three host scatter passes at the end of ``merge_peaks``
+#: (``kinematic/_merge_scatter.py``): ``qy`` and ``qx`` on two
+#: pool workers while the caller runs ``i_sum``, bit-identical; else one after
+#: another.
+MERGE_CONCURRENT_SCATTER = register_backend(
+    Backend(
+        name="merge_concurrent_scatter",
+        impls=("concurrent", "serial"),
+        accepts={
+            "concurrent": (
+                "scatterem.simulation.kinematic._merge_scatter:"
+                "merge_scatter_concurrent_supported",
+            )
+        },
+    )
+)
 
 #: EELS ``acc += |psi|^2`` (``abs2_acc_fused``): Warp for contiguous complex64
 #: CUDA ``psi`` into float64 ``acc``, else the ATen chain.
@@ -124,3 +154,21 @@ EELS_RAMP_WQ_FOLD = register_backend(
 
 
 
+#: The ``"sigma"`` excitation window of ``kinematic_peaks`` with a gradient: one
+#: Warp kernel and its hand-written adjoint (``kinematic._sigma_fused``),
+#: float32 like the eager chain but not bit-equal, or the eager
+#: chain.  The predicate takes ``(g_lab, beam_dirs, u, thickness, weight)``:
+#: CUDA float32 with a gradient recorded to ``g_lab``, ``thickness`` or
+#: ``weight``.  A caller without a gradient keeps the eager chain bit for
+#: bit.
+MULTISCAN_SIGMA_FUSED = register_backend(
+    Backend(
+        name="multiscan_sigma_fused",
+        impls=("warp", "torch"),
+        accepts={
+            "warp": (
+                "scatterem.simulation.kinematic._sigma_fused:sigma_fused_supported",
+            )
+        },
+    )
+)

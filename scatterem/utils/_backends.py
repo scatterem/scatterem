@@ -36,6 +36,20 @@ OVERLAP_COUNTS = register_backend(
 )
 
 
+#: ``_cufft_c2r.irfft_dim0_consume``: ``torch.fft.irfft(dim=0,
+#: norm="forward")`` as one strided cuFFT C2R plan that consumes its input,
+#: without ATen's input clone, or ``torch.fft.irfft``.
+#: Bit-equal: the same cuFFT transform.  The predicate takes ``(x, n)``: an
+#: eager, contiguous CUDA complex64 half spectrum without autograd, outside a
+#: capture, with at least ``MIN_NUMEL`` output elements.
+IRFFT_C2R_DIM0 = register_backend(
+    Backend(
+        name="irfft_c2r_dim0",
+        impls=("direct", "torch"),
+        available={"direct": ("scatterem.utils._cufft_c2r:libcufft_loads",)},
+        accepts={"direct": ("scatterem.utils._cufft_c2r:irfft_dim0_supported",)},
+    )
+)
 
 #: ``_subpixel_tail_warp.refine_tail``: the argmax and both
 #: parabola fits of ``subpixel._peak_offsets`` as one bit-exact Warp kernel, or

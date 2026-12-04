@@ -29,7 +29,32 @@ DRIZZLE = register_backend(
 
 
 
+#: ACOM zone scoring in ``match_orientations(backend=...)``: the torch
+#: correlate.
+ACOM_ZONE_SCORE = register_backend(
+    Backend(
+        name="acom_zone_score",
+        impls=("torch",),
+        default="torch",
+    )
+)
 
+#: ACOM pattern harmonics (``pattern_harmonics(use_warp=...)``): the Warp
+#: accumulation on CUDA without autograd, else torch.  ``use_warp=None`` walks
+#: the row, ``True`` prefers Warp where the predicate takes the call, ``False``
+#: is torch.
+ACOM_HARMONICS = register_backend(
+    Backend(
+        name="acom_harmonics",
+        impls=("warp", "torch"),
+        accepts={
+            "warp": (
+                f"{_R}.crystallography.acom._harmonics_warp:"
+                "pattern_harmonics_warp_supported",
+            )
+        },
+    )
+)
 
 
 

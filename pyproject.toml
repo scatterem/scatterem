@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scatterem"
-version = "0.5.1"
+version = "0.6.0"
 description = "Differentiable scattering models and imaging algorithms for microscopy"
 readme = "README.md"
 requires-python = ">=3.10"

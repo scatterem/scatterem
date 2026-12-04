@@ -854,6 +854,1529 @@ that both stages read.
 .. autofunction:: adjacent_coherence
 
 ```
+## ACOM
+
+`scatterem.reconstruction.crystallography.acom` maps crystal orientations
+from sparse Bragg peak lists. It correlates the azimuthal harmonics of each
+peak list with those of kinematic templates analytically, refines the best
+match on a sub-grid, and works for precession and non-precession 4D-STEM and
+for 4D-STEM in the SEM. The method is described in S. You *et al.*,
+*Automated crystal orientation mapping by analytic azimuthal-harmonic
+correlation of sparse Bragg peak lists* (preprint,
+[arXiv:2612.06060](https://doi.org/10.48550/arXiv.2612.06060), 2026). Four molab
+notebooks reproduce the ACOM figures of that paper (Figs. 4-7). They are in
+the [acom2d-reproduce](https://github.com/ECLIPSE-Lab/acom2d-reproduce)
+repository.
+
+The steps are: calibrate the peak positions, build an orientation plan per
+phase, match, refine, and then segment grains and evaluate the map. The
+module also averages or clusters noisy patterns before the match.
+
+### ACOM: peak lists
+
+ACOM takes the Bragg peaks of one scan as one table, ragged over the scan
+positions.
+
+```{eval-rst}
+.. currentmodule:: scatterem.data.sparse_bragg
+
+.. autosummary::
+   :nosignatures:
+
+   BraggPeakTable
+
+.. raw:: html
+
+   <span id="braggpeaktable"></span>
+
+.. autoclass:: BraggPeakTable
+   :no-members:
+
+```
+
+### ACOM: calibration
+
+Measure the peak positions from the direct beam of each pattern, remove the
+elliptical distortion, and check the reciprocal pixel size and the plan
+parameters against the data.
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.acom
+
+.. autosummary::
+   :nosignatures:
+
+   track_direct_beam
+   fit_ellipticity
+   EllipseFit
+   correct_ellipticity
+   fit_pixel_size
+   PixelSizeFit
+   pixels_to_q
+   check_shell_calibration
+   CalibrationCheck
+   check_shell_fit
+   ShellFitCheck
+   select_delta
+   select_plan_parameters
+   PlanParameters
+   radial_scatter
+   explained_peak_fraction
+
+.. raw:: html
+
+   <span id="track_direct_beam"></span>
+
+.. autofunction:: track_direct_beam
+
+.. raw:: html
+
+   <span id="fit_ellipticity"></span>
+
+.. autofunction:: fit_ellipticity
+
+.. raw:: html
+
+   <span id="ellipsefit"></span>
+
+.. autoclass:: EllipseFit
+   :no-members:
+
+.. raw:: html
+
+   <span id="correct_ellipticity"></span>
+
+.. autofunction:: correct_ellipticity
+
+.. raw:: html
+
+   <span id="fit_pixel_size"></span>
+
+.. autofunction:: fit_pixel_size
+
+.. raw:: html
+
+   <span id="pixelsizefit"></span>
+
+.. autoclass:: PixelSizeFit
+   :no-members:
+
+.. raw:: html
+
+   <span id="pixels_to_q"></span>
+
+.. autofunction:: pixels_to_q
+
+.. raw:: html
+
+   <span id="check_shell_calibration"></span>
+
+.. autofunction:: check_shell_calibration
+
+.. raw:: html
+
+   <span id="calibrationcheck"></span>
+
+.. autoclass:: CalibrationCheck
+   :no-members:
+
+.. raw:: html
+
+   <span id="check_shell_fit"></span>
+
+.. autofunction:: check_shell_fit
+
+.. raw:: html
+
+   <span id="shellfitcheck"></span>
+
+.. autoclass:: ShellFitCheck
+   :no-members:
+
+.. raw:: html
+
+   <span id="select_delta"></span>
+
+.. autofunction:: select_delta
+
+.. raw:: html
+
+   <span id="select_plan_parameters"></span>
+
+.. autofunction:: select_plan_parameters
+
+.. raw:: html
+
+   <span id="planparameters"></span>
+
+.. autoclass:: PlanParameters
+   :no-members:
+
+.. raw:: html
+
+   <span id="radial_scatter"></span>
+
+.. autofunction:: radial_scatter
+
+.. raw:: html
+
+   <span id="explained_peak_fraction"></span>
+
+.. autofunction:: explained_peak_fraction
+
+```
+
+### ACOM: plan and match
+
+Build the template bank of a phase over its fundamental zone, and match peak
+lists or dense patterns against it.
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.acom
+
+.. autosummary::
+   :nosignatures:
+
+   build_orientation_plan
+   OrientationPlan
+   match_orientations
+   match_dense_patterns
+   dense_pattern_harmonics
+   OrientationResult
+   AcomConfig
+   AcomDenseConfig
+   AcomResult
+
+.. raw:: html
+
+   <span id="build_orientation_plan"></span>
+
+.. autofunction:: build_orientation_plan
+
+.. raw:: html
+
+   <span id="orientationplan"></span>
+
+.. autoclass:: OrientationPlan
+   :no-members:
+
+.. raw:: html
+
+   <span id="match_orientations"></span>
+
+.. autofunction:: match_orientations
+
+.. raw:: html
+
+   <span id="match_dense_patterns"></span>
+
+.. autofunction:: match_dense_patterns
+
+.. raw:: html
+
+   <span id="dense_pattern_harmonics"></span>
+
+.. autofunction:: dense_pattern_harmonics
+
+.. raw:: html
+
+   <span id="orientationresult"></span>
+
+.. autoclass:: OrientationResult
+   :no-members:
+
+.. raw:: html
+
+   <span id="acomconfig"></span>
+
+.. autoclass:: AcomConfig
+   :no-members:
+
+.. raw:: html
+
+   <span id="acomdenseconfig"></span>
+
+.. autoclass:: AcomDenseConfig
+   :no-members:
+
+.. raw:: html
+
+   <span id="acomresult"></span>
+
+.. autoclass:: AcomResult
+   :no-members:
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.acom.template
+
+.. autosummary::
+   :nosignatures:
+
+   TemplateModel
+   excitation_error
+   scored_by_any
+
+.. raw:: html
+
+   <span id="templatemodel"></span>
+
+.. autoclass:: TemplateModel
+   :no-members:
+
+.. raw:: html
+
+   <span id="excitation_error"></span>
+
+.. autofunction:: excitation_error
+
+.. raw:: html
+
+   <span id="scored_by_any"></span>
+
+.. autofunction:: scored_by_any
+
+```
+
+### ACOM: refinement
+
+Refine one or several orientations per pattern, weight several phases per
+pattern, and bound the scan-position bandwidth of a map.
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.acom
+
+.. autosummary::
+   :nosignatures:
+
+   refine_orientations
+   refine_orientation_mixtures
+   MixtureRefinementResult
+   refine_orientations_pointprocess
+   PointProcessResult
+   fit_detection_model
+   DetectionModel
+   decompose_phases
+   PhaseDecomposition
+   estimate_position_bandwidth
+   PositionBandwidthEstimate
+
+.. raw:: html
+
+   <span id="refine_orientations"></span>
+
+.. autofunction:: refine_orientations
+
+.. raw:: html
+
+   <span id="refine_orientation_mixtures"></span>
+
+.. autofunction:: refine_orientation_mixtures
+
+.. raw:: html
+
+   <span id="mixturerefinementresult"></span>
+
+.. autoclass:: MixtureRefinementResult
+   :no-members:
+
+.. raw:: html
+
+   <span id="refine_orientations_pointprocess"></span>
+
+.. autofunction:: refine_orientations_pointprocess
+
+.. raw:: html
+
+   <span id="pointprocessresult"></span>
+
+.. autoclass:: PointProcessResult
+   :no-members:
+
+.. raw:: html
+
+   <span id="fit_detection_model"></span>
+
+.. autofunction:: fit_detection_model
+
+.. raw:: html
+
+   <span id="detectionmodel"></span>
+
+.. autoclass:: DetectionModel
+   :no-members:
+
+.. raw:: html
+
+   <span id="decompose_phases"></span>
+
+.. autofunction:: decompose_phases
+
+.. raw:: html
+
+   <span id="phasedecomposition"></span>
+
+.. autoclass:: PhaseDecomposition
+   :no-members:
+
+.. raw:: html
+
+   <span id="estimate_position_bandwidth"></span>
+
+.. autofunction:: estimate_position_bandwidth
+
+.. raw:: html
+
+   <span id="positionbandwidthestimate"></span>
+
+.. autoclass:: PositionBandwidthEstimate
+   :no-members:
+
+```
+
+### ACOM: averaging and clustering of patterns
+
+Average each pattern with its statistically similar neighbours, or group
+connected similar patterns into clusters and match each cluster mean once.
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.acom
+
+.. autosummary::
+   :nosignatures:
+
+   nlstem_average
+   nlstem_blocks
+   nlstem_blocks_sparse
+   EventFrames
+   AlignedPatterns
+   fill_bad_pixels
+   shift_to_center
+   neighbour_similarity
+   NeighbourSimilarity
+   pattern_features
+   grow_clusters
+   ClusterResult
+   real_space_mask
+   select_growth_threshold
+   cluster_average
+   expand_to_scan
+
+.. raw:: html
+
+   <span id="nlstem_average"></span>
+
+.. autofunction:: nlstem_average
+
+.. raw:: html
+
+   <span id="nlstem_blocks"></span>
+
+.. autofunction:: nlstem_blocks
+
+.. raw:: html
+
+   <span id="nlstem_blocks_sparse"></span>
+
+.. autofunction:: nlstem_blocks_sparse
+
+.. raw:: html
+
+   <span id="eventframes"></span>
+
+.. autoclass:: EventFrames
+   :no-members:
+
+.. raw:: html
+
+   <span id="alignedpatterns"></span>
+
+.. autoclass:: AlignedPatterns
+   :no-members:
+
+.. raw:: html
+
+   <span id="fill_bad_pixels"></span>
+
+.. autofunction:: fill_bad_pixels
+
+.. raw:: html
+
+   <span id="shift_to_center"></span>
+
+.. autofunction:: shift_to_center
+
+.. raw:: html
+
+   <span id="neighbour_similarity"></span>
+
+.. autofunction:: neighbour_similarity
+
+.. raw:: html
+
+   <span id="neighboursimilarity"></span>
+
+.. autoclass:: NeighbourSimilarity
+   :no-members:
+
+.. raw:: html
+
+   <span id="pattern_features"></span>
+
+.. autofunction:: pattern_features
+
+.. raw:: html
+
+   <span id="grow_clusters"></span>
+
+.. autofunction:: grow_clusters
+
+.. raw:: html
+
+   <span id="clusterresult"></span>
+
+.. autoclass:: ClusterResult
+   :no-members:
+
+.. raw:: html
+
+   <span id="real_space_mask"></span>
+
+.. autofunction:: real_space_mask
+
+.. raw:: html
+
+   <span id="select_growth_threshold"></span>
+
+.. autofunction:: select_growth_threshold
+
+.. raw:: html
+
+   <span id="cluster_average"></span>
+
+.. autofunction:: cluster_average
+
+.. raw:: html
+
+   <span id="expand_to_scan"></span>
+
+.. autofunction:: expand_to_scan
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.acom.similarity
+
+.. autosummary::
+   :nosignatures:
+
+   NEIGHBOUR_OFFSETS
+
+.. raw:: html
+
+   <span id="neighbour_offsets"></span>
+
+.. autodata:: NEIGHBOUR_OFFSETS
+
+```
+
+### ACOM: grains and boundaries
+
+Label the grains of a 2D orientation map and describe the grains and their
+boundaries.
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.acom
+
+.. autosummary::
+   :nosignatures:
+
+   segment_orientation_map
+   TwistLink
+   boundary_lengths
+   grain_table
+   GrainTable
+   boundary_table
+   BoundaryTable
+   FibreBoundary
+   shuffled_boundary_table
+   coincidence_excess
+   plot_boundary_map
+   plot_boundary_distribution
+
+.. raw:: html
+
+   <span id="segment_orientation_map"></span>
+
+.. autofunction:: segment_orientation_map
+
+.. raw:: html
+
+   <span id="twistlink"></span>
+
+.. autoclass:: TwistLink
+   :no-members:
+
+.. raw:: html
+
+   <span id="boundary_lengths"></span>
+
+.. autofunction:: boundary_lengths
+
+.. raw:: html
+
+   <span id="grain_table"></span>
+
+.. autofunction:: grain_table
+
+.. raw:: html
+
+   <span id="graintable"></span>
+
+.. autoclass:: GrainTable
+   :no-members:
+
+.. raw:: html
+
+   <span id="boundary_table"></span>
+
+.. autofunction:: boundary_table
+
+.. raw:: html
+
+   <span id="boundarytable"></span>
+
+.. autoclass:: BoundaryTable
+   :no-members:
+
+.. raw:: html
+
+   <span id="fibreboundary"></span>
+
+.. autoclass:: FibreBoundary
+   :no-members:
+
+.. raw:: html
+
+   <span id="shuffled_boundary_table"></span>
+
+.. autofunction:: shuffled_boundary_table
+
+.. raw:: html
+
+   <span id="coincidence_excess"></span>
+
+.. autofunction:: coincidence_excess
+
+.. raw:: html
+
+   <span id="plot_boundary_map"></span>
+
+.. autofunction:: plot_boundary_map
+
+.. raw:: html
+
+   <span id="plot_boundary_distribution"></span>
+
+.. autofunction:: plot_boundary_distribution
+
+```
+
+### ACOM: evaluation, plots and exchange
+
+Score a map against its peaks or against another map, plot orientation maps
+and pole figures, and convert orientations to and from py4DSTEM.
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.acom
+
+.. autosummary::
+   :nosignatures:
+
+   peak_support
+   PeakSupportResult
+   match_orientation_sets
+   OrientationSetResult
+   plot_orientation_map
+   plot_ipf_key
+   plot_pole_figure
+   py4dstem_matrix_to_quaternion
+   quaternion_to_py4dstem_matrix
+
+.. raw:: html
+
+   <span id="peak_support"></span>
+
+.. autofunction:: peak_support
+
+.. raw:: html
+
+   <span id="peaksupportresult"></span>
+
+.. autoclass:: PeakSupportResult
+   :no-members:
+
+.. raw:: html
+
+   <span id="match_orientation_sets"></span>
+
+.. autofunction:: match_orientation_sets
+
+.. raw:: html
+
+   <span id="orientationsetresult"></span>
+
+.. autoclass:: OrientationSetResult
+   :no-members:
+
+.. raw:: html
+
+   <span id="plot_orientation_map"></span>
+
+.. autofunction:: plot_orientation_map
+
+.. raw:: html
+
+   <span id="plot_ipf_key"></span>
+
+.. autofunction:: plot_ipf_key
+
+.. raw:: html
+
+   <span id="plot_pole_figure"></span>
+
+.. autofunction:: plot_pole_figure
+
+.. raw:: html
+
+   <span id="py4dstem_matrix_to_quaternion"></span>
+
+.. autofunction:: py4dstem_matrix_to_quaternion
+
+.. raw:: html
+
+   <span id="quaternion_to_py4dstem_matrix"></span>
+
+.. autofunction:: quaternion_to_py4dstem_matrix
+
+```
+
+### Bragg-disk detection
+
+Detect Bragg disks in dense patterns: FFT cross-correlation with a disk
+template, non-maximum suppression and sub-pixel refinement.
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.bragg_detect
+
+.. autosummary::
+   :nosignatures:
+
+   detect_peaks_batch
+   disk_template
+   fit_pattern_center
+
+.. raw:: html
+
+   <span id="detect_peaks_batch"></span>
+
+.. autofunction:: detect_peaks_batch
+
+.. raw:: html
+
+   <span id="disk_template"></span>
+
+.. autofunction:: disk_template
+
+.. raw:: html
+
+   <span id="fit_pattern_center"></span>
+
+.. autofunction:: fit_pattern_center
+
+```
+
+<span id="kinematic-diffraction"></span>
+
+## Kinematic diffraction
+
+The kinematic peak model of the ACOM templates: phase tables, peak
+intensities with excitation errors, precession, and the structure factors.
+
+```{eval-rst}
+.. currentmodule:: scatterem.simulation.kinematic
+
+.. autosummary::
+   :nosignatures:
+
+   PhaseTable
+   make_phase
+   kinematic_peaks
+   merge_peaks
+   precession_beam_dirs
+   peaks_from_segments
+
+.. raw:: html
+
+   <span id="phasetable"></span>
+
+.. autoclass:: PhaseTable
+   :no-members:
+
+.. raw:: html
+
+   <span id="make_phase"></span>
+
+.. autofunction:: make_phase
+
+.. raw:: html
+
+   <span id="kinematic_peaks"></span>
+
+.. autofunction:: kinematic_peaks
+
+.. raw:: html
+
+   <span id="merge_peaks"></span>
+
+.. autofunction:: merge_peaks
+
+.. raw:: html
+
+   <span id="precession_beam_dirs"></span>
+
+.. autofunction:: precession_beam_dirs
+
+.. raw:: html
+
+   <span id="peaks_from_segments"></span>
+
+.. autofunction:: peaks_from_segments
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.simulation.kinematic.kinematic_fused
+
+.. autosummary::
+   :nosignatures:
+
+   kinematic_fused_warp
+   kinematic_fused_warp_supported
+
+.. raw:: html
+
+   <span id="kinematic_fused_warp"></span>
+
+.. autofunction:: kinematic_fused_warp
+
+.. raw:: html
+
+   <span id="kinematic_fused_warp_supported"></span>
+
+.. autofunction:: kinematic_fused_warp_supported
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.physics.bloch
+
+.. autosummary::
+   :nosignatures:
+
+   StructureFactors
+   dynamical_structure_factors
+   enumerate_beams
+   excitation_errors
+
+.. raw:: html
+
+   <span id="structurefactors"></span>
+
+.. autoclass:: StructureFactors
+   :no-members:
+
+.. raw:: html
+
+   <span id="dynamical_structure_factors"></span>
+
+.. autofunction:: dynamical_structure_factors
+
+.. raw:: html
+
+   <span id="enumerate_beams"></span>
+
+.. autofunction:: enumerate_beams
+
+.. raw:: html
+
+   <span id="excitation_errors"></span>
+
+.. autofunction:: excitation_errors
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.simulation.builders.lattice
+
+.. autosummary::
+   :nosignatures:
+
+   structure_from_arrays
+   to_structure
+   fcc_sites
+   sto_sites
+   random_species
+   number_density
+   estimate_atom_count
+   scale_to_target
+
+.. raw:: html
+
+   <span id="structure_from_arrays"></span>
+
+.. autofunction:: structure_from_arrays
+
+.. raw:: html
+
+   <span id="to_structure"></span>
+
+.. autofunction:: to_structure
+
+.. raw:: html
+
+   <span id="fcc_sites"></span>
+
+.. autofunction:: fcc_sites
+
+.. raw:: html
+
+   <span id="sto_sites"></span>
+
+.. autofunction:: sto_sites
+
+.. raw:: html
+
+   <span id="random_species"></span>
+
+.. autofunction:: random_species
+
+.. raw:: html
+
+   <span id="number_density"></span>
+
+.. autofunction:: number_density
+
+.. raw:: html
+
+   <span id="estimate_atom_count"></span>
+
+.. autofunction:: estimate_atom_count
+
+.. raw:: html
+
+   <span id="scale_to_target"></span>
+
+.. autofunction:: scale_to_target
+
+```
+
+<span id="crystal-symmetry"></span>
+
+## Crystal symmetry, lattices and orientations
+
+Laue groups, fundamental zones, lattice geometry, misorientations, IPF
+colours, pole figures and fibre-texture descriptors.
+
+```{eval-rst}
+.. currentmodule:: scatterem.crystal.symmetry
+
+.. autosummary::
+   :nosignatures:
+
+   laue_group
+   detect_laue_group
+   validate_operators
+
+.. raw:: html
+
+   <span id="laue_group"></span>
+
+.. autofunction:: laue_group
+
+.. raw:: html
+
+   <span id="detect_laue_group"></span>
+
+.. autofunction:: detect_laue_group
+
+.. raw:: html
+
+   <span id="validate_operators"></span>
+
+.. autofunction:: validate_operators
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.crystal.fundamental
+
+.. autosummary::
+   :nosignatures:
+
+   fundamental_directions
+   reduce_to_sector
+   sector_boundary
+   sector_corners
+   sector_key
+
+.. raw:: html
+
+   <span id="fundamental_directions"></span>
+
+.. autofunction:: fundamental_directions
+
+.. raw:: html
+
+   <span id="reduce_to_sector"></span>
+
+.. autofunction:: reduce_to_sector
+
+.. raw:: html
+
+   <span id="sector_boundary"></span>
+
+.. autofunction:: sector_boundary
+
+.. raw:: html
+
+   <span id="sector_corners"></span>
+
+.. autofunction:: sector_corners
+
+.. raw:: html
+
+   <span id="sector_key"></span>
+
+.. autofunction:: sector_key
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.crystal.lattice
+
+.. autosummary::
+   :nosignatures:
+
+   as_basis
+   metric_tensor
+   reciprocal_basis
+   reciprocal_vectors
+   direction_to_cartesian
+   angle_between_directions
+   angle_between_planes
+   cubic_d_spacings
+   reduce_indices
+   zone_axis_frame
+
+.. raw:: html
+
+   <span id="as_basis"></span>
+
+.. autofunction:: as_basis
+
+.. raw:: html
+
+   <span id="metric_tensor"></span>
+
+.. autofunction:: metric_tensor
+
+.. raw:: html
+
+   <span id="reciprocal_basis"></span>
+
+.. autofunction:: reciprocal_basis
+
+.. raw:: html
+
+   <span id="reciprocal_vectors"></span>
+
+.. autofunction:: reciprocal_vectors
+
+.. raw:: html
+
+   <span id="direction_to_cartesian"></span>
+
+.. autofunction:: direction_to_cartesian
+
+.. raw:: html
+
+   <span id="angle_between_directions"></span>
+
+.. autofunction:: angle_between_directions
+
+.. raw:: html
+
+   <span id="angle_between_planes"></span>
+
+.. autofunction:: angle_between_planes
+
+.. raw:: html
+
+   <span id="cubic_d_spacings"></span>
+
+.. autofunction:: cubic_d_spacings
+
+.. raw:: html
+
+   <span id="reduce_indices"></span>
+
+.. autofunction:: reduce_indices
+
+.. raw:: html
+
+   <span id="zone_axis_frame"></span>
+
+.. autofunction:: zone_axis_frame
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.crystal.orientation
+
+.. autosummary::
+   :nosignatures:
+
+   misorientation_deg_sym
+   misorientation_cubic_deg
+   disorientation_axis_angle
+   cubic_symmetry_ops
+   mean_cubic
+   nearest_neighbour_cubic_deg
+
+.. raw:: html
+
+   <span id="misorientation_deg_sym"></span>
+
+.. autofunction:: misorientation_deg_sym
+
+.. raw:: html
+
+   <span id="misorientation_cubic_deg"></span>
+
+.. autofunction:: misorientation_cubic_deg
+
+.. raw:: html
+
+   <span id="disorientation_axis_angle"></span>
+
+.. autofunction:: disorientation_axis_angle
+
+.. raw:: html
+
+   <span id="cubic_symmetry_ops"></span>
+
+.. autofunction:: cubic_symmetry_ops
+
+.. raw:: html
+
+   <span id="mean_cubic"></span>
+
+.. autofunction:: mean_cubic
+
+.. raw:: html
+
+   <span id="nearest_neighbour_cubic_deg"></span>
+
+.. autofunction:: nearest_neighbour_cubic_deg
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.crystal.ipf
+
+.. autosummary::
+   :nosignatures:
+
+   ipf_colors
+   ipf_key
+   corner_labels
+
+.. raw:: html
+
+   <span id="ipf_colors"></span>
+
+.. autofunction:: ipf_colors
+
+.. raw:: html
+
+   <span id="ipf_key"></span>
+
+.. autofunction:: ipf_key
+
+.. raw:: html
+
+   <span id="corner_labels"></span>
+
+.. autofunction:: corner_labels
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.crystal.pole_figure
+
+.. autosummary::
+   :nosignatures:
+
+   pole_figure
+   PoleFigure
+   pole_vectors
+   pole_density_profile
+
+.. raw:: html
+
+   <span id="pole_figure"></span>
+
+.. autofunction:: pole_figure
+
+.. raw:: html
+
+   <span id="polefigure"></span>
+
+.. autoclass:: PoleFigure
+   :no-members:
+
+.. raw:: html
+
+   <span id="pole_vectors"></span>
+
+.. autofunction:: pole_vectors
+
+.. raw:: html
+
+   <span id="pole_density_profile"></span>
+
+.. autofunction:: pole_density_profile
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.crystal.fibre
+
+.. autosummary::
+   :nosignatures:
+
+   fibre_tilt
+   FibreTilt
+   fibre_twist
+   twist_angles
+   twist_difference
+   fit_fibre_spread
+   FibreSpreadFit
+   gaussian_fibre_tilt_pdf
+   random_tilt_pdf
+
+.. raw:: html
+
+   <span id="fibre_tilt"></span>
+
+.. autofunction:: fibre_tilt
+
+.. raw:: html
+
+   <span id="fibretilt"></span>
+
+.. autoclass:: FibreTilt
+   :no-members:
+
+.. raw:: html
+
+   <span id="fibre_twist"></span>
+
+.. autofunction:: fibre_twist
+
+.. raw:: html
+
+   <span id="twist_angles"></span>
+
+.. autofunction:: twist_angles
+
+.. raw:: html
+
+   <span id="twist_difference"></span>
+
+.. autofunction:: twist_difference
+
+.. raw:: html
+
+   <span id="fit_fibre_spread"></span>
+
+.. autofunction:: fit_fibre_spread
+
+.. raw:: html
+
+   <span id="fibrespreadfit"></span>
+
+.. autoclass:: FibreSpreadFit
+   :no-members:
+
+.. raw:: html
+
+   <span id="gaussian_fibre_tilt_pdf"></span>
+
+.. autofunction:: gaussian_fibre_tilt_pdf
+
+.. raw:: html
+
+   <span id="random_tilt_pdf"></span>
+
+.. autofunction:: random_tilt_pdf
+
+```
+
+<span id="rotations"></span>
+
+## Rotations
+
+Rotation matrices, finite rotation groups, orientation sampling, maps of
+the unit sphere and the 6D rotation representation.
+
+```{eval-rst}
+.. currentmodule:: scatterem.rotation.matrix
+
+.. autosummary::
+   :nosignatures:
+
+   elementary
+   check_rotation
+   orthonormality_error
+   project_to_so3
+
+.. raw:: html
+
+   <span id="elementary"></span>
+
+.. autofunction:: elementary
+
+.. raw:: html
+
+   <span id="check_rotation"></span>
+
+.. autofunction:: check_rotation
+
+.. raw:: html
+
+   <span id="orthonormality_error"></span>
+
+.. autofunction:: orthonormality_error
+
+.. raw:: html
+
+   <span id="project_to_so3"></span>
+
+.. autofunction:: project_to_so3
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.rotation.groups
+
+.. autosummary::
+   :nosignatures:
+
+   rotation_group
+   closure
+
+.. raw:: html
+
+   <span id="rotation_group"></span>
+
+.. autofunction:: rotation_group
+
+.. raw:: html
+
+   <span id="closure"></span>
+
+.. autofunction:: closure
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.rotation.sampling
+
+.. autosummary::
+   :nosignatures:
+
+   octahedral_sphere_grid
+   spherical_triangle_grid
+   random_quaternions
+
+.. raw:: html
+
+   <span id="octahedral_sphere_grid"></span>
+
+.. autofunction:: octahedral_sphere_grid
+
+.. raw:: html
+
+   <span id="spherical_triangle_grid"></span>
+
+.. autofunction:: spherical_triangle_grid
+
+.. raw:: html
+
+   <span id="random_quaternions"></span>
+
+.. autofunction:: random_quaternions
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.rotation.sphere
+
+.. autosummary::
+   :nosignatures:
+
+   equal_area
+   stereographic
+   slerp
+
+.. raw:: html
+
+   <span id="equal_area"></span>
+
+.. autofunction:: equal_area
+
+.. raw:: html
+
+   <span id="stereographic"></span>
+
+.. autofunction:: stereographic
+
+.. raw:: html
+
+   <span id="slerp"></span>
+
+.. autofunction:: slerp
+
+```
+
+```{eval-rst}
+.. currentmodule:: scatterem.rotation.sixd
+
+.. autosummary::
+   :nosignatures:
+
+   to_matrix
+   from_matrix
+   to_quaternion
+
+.. raw:: html
+
+   <span id="sixd-to_matrix"></span>
+
+.. autofunction:: to_matrix
+
+.. raw:: html
+
+   <span id="sixd-from_matrix"></span>
+
+.. autofunction:: from_matrix
+
+.. raw:: html
+
+   <span id="to_quaternion"></span>
+
+.. autofunction:: to_quaternion
+
+```
+
+<span id="masks"></span>
+
+## Masks
+
+Hard and soft masks in two and three dimensions, and the missing wedge.
+
+```{eval-rst}
+.. currentmodule:: scatterem.physics.masks
+
+.. autosummary::
+   :nosignatures:
+
+   circle
+   ellipse
+   rectangle
+   sphere
+   ellipsoid
+   cuboid
+   cone
+   edge_profile
+   soft_edge
+   missing_wedge
+
+.. raw:: html
+
+   <span id="circle"></span>
+
+.. autofunction:: circle
+
+.. raw:: html
+
+   <span id="ellipse"></span>
+
+.. autofunction:: ellipse
+
+.. raw:: html
+
+   <span id="rectangle"></span>
+
+.. autofunction:: rectangle
+
+.. raw:: html
+
+   <span id="sphere"></span>
+
+.. autofunction:: sphere
+
+.. raw:: html
+
+   <span id="ellipsoid"></span>
+
+.. autofunction:: ellipsoid
+
+.. raw:: html
+
+   <span id="cuboid"></span>
+
+.. autofunction:: cuboid
+
+.. raw:: html
+
+   <span id="cone"></span>
+
+.. autofunction:: cone
+
+.. raw:: html
+
+   <span id="edge_profile"></span>
+
+.. autofunction:: edge_profile
+
+.. raw:: html
+
+   <span id="soft_edge"></span>
+
+.. autofunction:: soft_edge
+
+.. raw:: html
+
+   <span id="missing_wedge"></span>
+
+.. autofunction:: missing_wedge
+
+```
+
 ## Named datasets
 
 ```{eval-rst}

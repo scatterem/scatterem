@@ -16,9 +16,9 @@
   <a href="https://github.com/scatterem/scatterem/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-green" alt="Licence"></a>
 </p>
 
-scatterem holds the reference implementations of three published methods in
+scatterem holds the reference implementations of five published methods in
 electron scattering. Each method comes with its paper, its data and the scripts
-that make the paper's figures.
+or notebooks that make the paper's figures.
 
 | Method | What it does | Paper |
 |---|---|---|
@@ -26,6 +26,7 @@ that make the paper's figures.
 | **BiP-PRISM** | Simulates core-loss STEM-EELS by transition-potential multislice, PRISM and the bi-partitioned PRISM algorithm. Full-resolution elemental maps fit on one consumer GPU. | P. Pelz, *J. Phys. Mater.* (2026), [doi:10.1088/2515-7639/aebdd0](https://doi.org/10.1088/2515-7639/aebdd0) |
 | **Elastic PRISM** | Simulates 4D-STEM with the plane-wave and the beam-partitioned scattering matrix. | as used in the BiP-PRISM paper |
 | **Mixed-state ptychography** | Reconstructs a 2D object and a mixed-state probe with probe modes by second-order minibatch solvers, and measures the probe's orbital angular momentum spectrum and density matrix. | S. You *et al.*, arXiv:2608.05749 (2026), [doi:10.48550/arXiv.2608.05749](https://doi.org/10.48550/arXiv.2608.05749) |
+| **ACOM** | Maps crystal orientations from sparse Bragg peak lists by analytic azimuthal-harmonic correlation against kinematic templates, with sub-grid refinement, for precession and non-precession 4D-STEM and for 4D-STEM in the SEM. | S. You *et al.*, *Automated crystal orientation mapping by analytic azimuthal-harmonic correlation of sparse Bragg peak lists* (preprint, [arXiv:2612.06060](https://doi.org/10.48550/arXiv.2612.06060)); figure notebooks in [acom2d-reproduce](https://github.com/ECLIPSE-Lab/acom2d-reproduce) |
 
 ```bash
 pip install scatterem                                # FF-STEM and elastic PRISM
@@ -35,6 +36,11 @@ CC=g++ pip install "scatterem[eels]" gpaw-data       # adds GPAW wavefunctions f
 - **Documentation:** [scatterem.github.io/scatterem](https://scatterem.github.io/scatterem)
 - **Try it in the browser:** [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/scatterem/scatterem/blob/main/notebooks/ffstem_demo.py) (one FF-STEM reconstruction on a free molab GPU)
 - **FF-STEM data:** [doi:10.5281/zenodo.18008901](https://doi.org/10.5281/zenodo.18008901) (CC-BY-4.0)
+- **ACOM:** the API is in `scatterem.reconstruction.crystallography.acom`
+  ([API reference](https://scatterem.github.io/scatterem/docs/api.html#acom)).
+  Four molab notebooks reproduce the ACOM figures of the paper (Figs. 4-7).
+  The [acom2d-reproduce](https://github.com/ECLIPSE-Lab/acom2d-reproduce)
+  repository has them and their "Open in molab" links.
 
 ## Install
 
@@ -66,9 +72,9 @@ The scripts are in this repository, not in the PyPI package. Clone the
 repository at the release tag and install the same release from PyPI:
 
 ```bash
-git clone --branch v0.5.1 https://github.com/scatterem/scatterem
+git clone --branch v0.6.0 https://github.com/scatterem/scatterem
 cd scatterem
-pip install scatterem==0.5.1
+pip install scatterem==0.6.0
 ```
 
 Each script downloads its dataset on the first run from the

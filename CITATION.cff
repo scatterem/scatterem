@@ -3,10 +3,12 @@ message: >-
   If you use this software, please cite the paper for the part you used. The
   preferred citation below is the 4D-STEM reconstruction paper; work using the
   core-loss STEM-EELS simulation or elastic PRISM should cite the BiP-PRISM
-  paper instead, and work using the mixed-state ptychography should cite the
-  You et al. preprint; both are listed under references.
+  paper instead, work using the mixed-state ptychography should cite the
+  You et al. preprint arXiv:2608.05749, and work using the automated crystal
+  orientation mapping (ACOM) should cite the You et al. preprint
+  arXiv:2612.06060; all three are listed under references.
 title: "scatterem"
-version: 0.5.1
+version: 0.6.0
 abstract: >-
   Direct (single-side-band) ptychography, tilt-corrected dark-field imaging, and
   their SSNR-weighted Wiener fusion for 4D-STEM data; and forward simulation of
@@ -28,6 +30,8 @@ authors:
     given-names: Nikita
   - family-names: Shao
     given-names: Sihan
+  - family-names: Wu
+    given-names: Mingjian
   - family-names: Pelz
     given-names: Philipp
     email: philipp.pelz@fau.de
@@ -121,5 +125,38 @@ references:
         given-names: Rafal E.
       - family-names: Grillo
         given-names: Vincenzo
+      - family-names: Pelz
+        given-names: Philipp M.
+  # The ACOM paper (preprint). Cite this one for work using
+  # scatterem.reconstruction.crystallography.acom. arXiv, announced 2026-12-04.
+  - type: article
+    title: "Automated crystal orientation mapping by analytic azimuthal-harmonic correlation of sparse Bragg peak lists"
+    journal: "arXiv preprint"
+    year: 2026
+    doi: 10.48550/arXiv.2612.06060
+    identifiers:
+      - type: other
+        value: "arXiv:2612.06060"
+    authors:
+      - family-names: You
+        given-names: Shengbo
+      - family-names: Metz
+        given-names: Jonas
+      - family-names: Boehmer
+        given-names: Johannes
+      - family-names: Wu
+        given-names: Mingjian
+      - family-names: Will
+        given-names: Johannes
+      - family-names: Vollhüter
+        given-names: Jan
+      - family-names: Neumeier
+        given-names: Steffen
+      - family-names: Liao
+        given-names: Pei-Chun
+      - family-names: Bachmann
+        given-names: Julien
+      - family-names: Spiecker
+        given-names: Erdmann
       - family-names: Pelz
         given-names: Philipp M.

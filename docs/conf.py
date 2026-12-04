@@ -86,7 +86,11 @@ nitpick_ignore_regex = [
     (r"py:class", r"numpy\._typing.*"),
     (r"py:class", r"ArrayLike"),
     (r"py:class", r"Path"),
-    (r"py:class", r"Colormap|RcKeyType"),
+    (r"py:class", r"Colormap|RcKeyType|Axes|Figure"),
+    (r"py:class", r"np\.(?:integer|floating|generic)"),
+    # ASE is optional and has no inventory in the mapping; the lattice
+    # builders annotate with its Atoms class.
+    (r"py:class", r"Atoms"),
     # NVIDIA Warp publishes no Sphinx inventory; the Warp kernels annotate
     # with its types.
     (r"py:class", r"wp\.\w+"),

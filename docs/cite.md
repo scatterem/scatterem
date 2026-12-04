@@ -37,6 +37,20 @@ described in:
 
 This paper is a preprint. Cite the journal version when it is published.
 
+The automated crystal orientation mapping (ACOM) is described in:
+
+> S. You, J. Metz, J. Boehmer, M. Wu, J. Will, J. Vollhüter, S. Neumeier,
+> P.-C. Liao, J. Bachmann, E. Spiecker, P. M. Pelz.
+> *Automated crystal orientation mapping by analytic azimuthal-harmonic
+> correlation of sparse Bragg peak lists.* arXiv:2612.06060 (2026).
+> [doi:10.48550/arXiv.2612.06060](https://doi.org/10.48550/arXiv.2612.06060)
+
+This paper is a preprint. Cite the journal version when it is published.
+
+The repository
+[acom2d-reproduce](https://github.com/ECLIPSE-Lab/acom2d-reproduce) gives its
+reference and the notebooks that reproduce its Figs. 4-7.
+
 ## BibTeX
 
 The entries below hold the metadata of `CITATION.cff` in the repository.
@@ -98,16 +112,21 @@ The FF-STEM datasets (the four specimens of the paper) are on Zenodo under
 [10.5281/zenodo.18008901](https://doi.org/10.5281/zenodo.18008901), with the
 licence CC-BY-4.0. If you use them, cite the record as well as the paper.
 
+The data of the ACOM paper are on Zenodo, one record per specimen. The
+README of acom2d-reproduce lists them.
+
 ## Scope
 
-Four things live here, and each comes with its own paper:
+Five things live here, and each comes with its own paper:
 
 - the FF-STEM reconstruction pipeline: direct ptychography, tilt-corrected dark
   field, their fusion, and the calibration and I/O they need;
 - the core-loss STEM-EELS forward simulation (BiP-PRISM);
 - elastic PRISM simulation of 4D-STEM;
 - mixed-state ptychography with second-order solvers, and the probe and
-  orbital angular momentum diagnostics.
+  orbital angular momentum diagnostics;
+- automated crystal orientation mapping (ACOM) from sparse Bragg peak
+  lists.
 
 The wider `scatterem` codebase covers more. Those parts come with their own
 publications and are released with them.

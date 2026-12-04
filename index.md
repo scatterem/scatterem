@@ -80,6 +80,19 @@ S. You *et al.*, arXiv:2608.05749 (2026),
 +++
 [API reference](docs/api.md)
 :::
+
+:::{grid-item-card} ACOM
+Maps crystal orientations from sparse Bragg peak lists by analytic
+azimuthal-harmonic correlation against kinematic templates.
+
+S. You *et al.*, *Automated crystal orientation mapping by analytic
+azimuthal-harmonic correlation of sparse Bragg peak lists* (preprint,
+[arXiv:2612.06060](https://doi.org/10.48550/arXiv.2612.06060), 2026).
+Figure notebooks:
+[acom2d-reproduce](https://github.com/ECLIPSE-Lab/acom2d-reproduce)
++++
+[API reference](docs/api.md#acom)
+:::
 ::::
 
 ```bash

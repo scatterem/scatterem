@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "scatterem==0.5.1",
+#     "scatterem==0.6.0",
 #     "marimo==0.25.2",
 #     "h5py>=3.10",
 #     "hdf5plugin>=4.4",
