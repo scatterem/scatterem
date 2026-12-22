@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Weak Friedel pairs in low-dose scanning diffraction &#8212; scatterem</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/scatterem.css?v=9b234c1c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=de61542d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/friedel-pairs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://scatterem.github.io/scatterem/docs/friedel-pairs.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Simulate STEM-EELS" href="eels.html" />
+    <link rel="prev" title="Mixed-state ptychography" href="mixed-state.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.7.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="scatterem"/>
+    <img src="../_static/logo.png" class="logo__image only-dark pst-js-only" alt="scatterem"/>
+  
+  
+    <p class="title logo__title">scatterem</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="gallery.html">Example gallery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ffstem.html">FF-STEM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calibration.html">Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figures.html">Figure scripts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mixed-state.html">Mixed-state ptychography</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Weak Friedel pairs in low-dose scanning diffraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eels.html">Simulate STEM-EELS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bip-prism.html">BiP-PRISM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prism.html">Elastic PRISM</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cite.html">Cite</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/scatterem/scatterem">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://pypi.org/project/scatterem/">PyPI</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/scatterem/scatterem" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/scatterem/scatterem/issues/new?title=Issue%20on%20page%20%2Fdocs/friedel-pairs.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Weak Friedel pairs in low-dose scanning diffraction</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-idea-in-one-paragraph">The idea in one paragraph</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parts">The parts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-false-alarm-rule-for-all-methods">One false-alarm rule for all methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-settings-to-know">Two settings to know</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="weak-friedel-pairs-in-low-dose-scanning-diffraction">
+<h1>Weak Friedel pairs in low-dose scanning diffraction<a class="headerlink" href="#weak-friedel-pairs-in-low-dose-scanning-diffraction" title="Link to this heading">#</a></h1>
+<p>This page covers the detection of weak, oriented Friedel pairs in scanning
+diffraction of semicrystalline films: one pair of arcs per pattern, a few
+counts per reflection, on a strong amorphous and unscattered-beam background.
+The methods are those of M. Wu, I. Kraus, K. Dengel, P. Pelz, E. Spiecker,
+<em>Mapping nanodomains with weak reflections in low-dose 4D-SCED of organic
+solar-cell blends by energy filtering and noise-normalized methods</em>
+(preprint, <a class="reference external" href="https://doi.org/10.48550/arXiv.2612.34810">arXiv:2612.34810</a>, 2026).
+The package is
+<code class="docutils literal notranslate"><span class="pre">scatterem.reconstruction.crystallography.friedel_pairs</span></code>. It needs numpy and
+scipy only and runs on a CPU.</p>
+<section id="the-idea-in-one-paragraph">
+<h2>The idea in one paragraph<a class="headerlink" href="#the-idea-in-one-paragraph" title="Link to this heading">#</a></h2>
+<p>A crystallite in the beam gives a Friedel pair: two arcs on opposite sides of
+the unscattered beam, at the radius of its reflection. In polar coordinates
+around the beam centre, the pair is a two-fold modulation of the intensity
+along the azimuth. Centrosymmetric diffraction has no odd harmonics, so the
+three-fold harmonic at the same radius measures the noise of the data itself:
+detector charge sharing and the fluctuations of the unscattered beam included.
+The two methods of the paper use this noise reference and a model of the
+unscattered beam. The <strong>radial harmonics</strong> give the two-fold harmonic of a
+band in units of its noise. The <strong>generalized likelihood-ratio test (GLRT)</strong>
+fits the arc shape that a crystallite gives. Each method is compared with the
+published references, virtual dark-field sectors and polar peak finding,
+under one false-alarm rule.</p>
+</section>
+<section id="the-parts">
+<h2>The parts<a class="headerlink" href="#the-parts" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">beam_centers</span></code>, <code class="docutils literal notranslate"><span class="pre">polar_cube</span></code></p></td>
+<td><p>Beam centre of every pattern, and the polar cube <code class="docutils literal notranslate"><span class="pre">P(sy,</span> <span class="pre">sx,</span> <span class="pre">r,</span> <span class="pre">phi)</span></code> around it: the input of every method</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">harmonics</span></code>, <code class="docutils literal notranslate"><span class="pre">harmonic_prep</span></code>, <code class="docutils literal notranslate"><span class="pre">noise_factor</span></code></p></td>
+<td><p>Radial harmonics: z of the two-fold harmonic per band, with the noise factor alpha from odd harmonics</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">glrt</span></code>, <code class="docutils literal notranslate"><span class="pre">glrt2</span></code>, <code class="docutils literal notranslate"><span class="pre">glrt_multi</span></code></p></td>
+<td><p>GLRT of one pair, of a second (overlapping) pair, and of a free arc width</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vdf</span></code>, <code class="docutils literal notranslate"><span class="pre">polar_peaks</span></code>, <code class="docutils literal notranslate"><span class="pre">vdf_noise</span></code></p></td>
+<td><p>The published references, and a noise-normalized vDF</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run_methods</span></code>, <code class="docutils literal notranslate"><span class="pre">threshold</span></code>, <code class="docutils literal notranslate"><span class="pre">agreement</span></code></p></td>
+<td><p>Every method on one cube, thresholds from the control band, detection fractions and method agreement</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">glrt_antisymmetric</span></code>, <code class="docutils literal notranslate"><span class="pre">antisymmetric_false_alarm</span></code></p></td>
+<td><p>The false-alarm rate inside a band that holds reflections</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">injection_benchmark</span></code>, <code class="docutils literal notranslate"><span class="pre">inject</span></code>, <code class="docutils literal notranslate"><span class="pre">recovery</span></code></p></td>
+<td><p>Synthetic pairs added to real data, and the fraction each method recovers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LivePairDetector</span></code></p></td>
+<td><p>The same methods while a scan is recorded, frame by frame</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="one-false-alarm-rule-for-all-methods">
+<h2>One false-alarm rule for all methods<a class="headerlink" href="#one-false-alarm-rule-for-all-methods" title="Link to this heading">#</a></h2>
+<p>The scores of the four methods have different null distributions, so a fixed
+cut compares nothing. <code class="docutils literal notranslate"><span class="pre">run_methods</span></code> sets each method’s threshold at the
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">fa</span></code> quantile of its own score in a reflection-free <strong>control band</strong> of the
+same scan, and reports the fraction of patterns above it in every band. Check
+a second empty band: a false-alarm rate there far above <code class="docutils literal notranslate"><span class="pre">fa</span></code> means that the
+score’s noise changes with radius, and the control band does not calibrate
+it.</p>
+<p>To try the calls without a download, make a stand-in scan: Poisson noise
+around a bright central beam, with no reflections.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">yy</span><span class="p">,</span> <span class="n">xx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[:</span><span class="mi">256</span><span class="p">,</span> <span class="p">:</span><span class="mi">256</span><span class="p">]</span> <span class="o">-</span> <span class="mf">128.0</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">+</span> <span class="mf">500.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">yy</span><span class="p">,</span> <span class="n">xx</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">256</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">q_per_px</span> <span class="o">=</span> <span class="mf">0.03</span>                             <span class="c1"># nm^-1 per detector pixel</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scatterem.reconstruction.crystallography</span><span class="w"> </span><span class="kn">import</span> <span class="n">friedel_pairs</span> <span class="k">as</span> <span class="n">fp</span>
+
+<span class="n">cy</span><span class="p">,</span> <span class="n">cx</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">beam_centers</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>              <span class="c1"># data: (Sy, Sx, det_y, det_x)</span>
+<span class="n">P</span><span class="p">,</span> <span class="n">npix</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">polar_cube</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">cx</span><span class="p">)</span>       <span class="c1"># (Sy, Sx, 96, 72)</span>
+<span class="n">bands</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"100"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.52</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">),</span> <span class="s2">"pipi"</span><span class="p">:</span> <span class="p">(</span><span class="mf">2.50</span><span class="p">,</span> <span class="mf">2.80</span><span class="p">),</span> <span class="s2">"control"</span><span class="p">:</span> <span class="p">(</span><span class="mf">1.45</span><span class="p">,</span> <span class="mf">1.60</span><span class="p">)}</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">run_methods</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">q_per_px</span><span class="p">,</span> <span class="n">bands</span><span class="p">,</span> <span class="n">fa</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">out</span><span class="p">[</span><span class="s2">"frac"</span><span class="p">][</span><span class="s2">"glrt"</span><span class="p">][</span><span class="s2">"100"</span><span class="p">]</span>                  <span class="c1"># fraction of patterns with a (100) pair</span>
+<span class="n">score</span><span class="p">,</span> <span class="n">angle</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"maps"</span><span class="p">][(</span><span class="s2">"glrt"</span><span class="p">,</span> <span class="s2">"100"</span><span class="p">)]</span> <span class="c1"># per scan position</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">q_per_px</span></code> is the calibration in the unit of the band limits (here 1/d in
+nm⁻¹). In 4D-SCED the camera length changes with the specimen height:
+calibrate every scan on its own reflections, for example the oriented π–π
+peak (the gallery notebooks show how).</p>
+</section>
+<section id="two-settings-to-know">
+<h2>Two settings to know<a class="headerlink" href="#two-settings-to-know" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exact_var</span></code> (default <code class="docutils literal notranslate"><span class="pre">True</span></code>) uses the exact variance of the real-space
+smoothing at the scan edges. <code class="docutils literal notranslate"><span class="pre">exact_var=False</span></code> reproduces the numbers of
+the paper.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">noise_orders</span></code> (default <code class="docutils literal notranslate"><span class="pre">(3,)</span></code>, as published) selects the odd harmonics
+that set alpha. A three-fold artefact of the setup, such as the spike star
+of the unscattered beam behind an energy filter, raises alpha3 only; then
+<code class="docutils literal notranslate"><span class="pre">(5,</span> <span class="pre">7)</span></code> is the less conservative reference. Compare both when alpha3 of a
+band stands out.</p></li>
+</ul>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Three <a class="reference internal" href="gallery.html"><span class="std std-doc">gallery</span></a> notebooks apply the methods to the four scans of
+the paper: filtered against unfiltered data, the injection benchmark, and
+the as-cast film with overlapping crystallites.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/friedel_pairs_synthetic.py</span></code> runs every method on a synthetic
+cube, on a CPU, with no data to download.</p></li>
+</ul>
+<p>The <a class="reference internal" href="api.html#friedel-pairs"><span class="std std-ref">API reference</span></a> lists every function.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="mixed-state.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Mixed-state ptychography</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="eels.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Simulate STEM-EELS</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-idea-in-one-paragraph">The idea in one paragraph</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parts">The parts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-false-alarm-rule-for-all-methods">One false-alarm rule for all methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-settings-to-know">Two settings to know</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shengbo You, Nikita Palatkin, Sihan Shao and Philipp Pelz
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, the scatterem authors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
