@@ -1597,6 +1597,302 @@ template, non-maximum suppression and sub-pixel refinement.
 
 ```
 
+<span id="friedel-pairs"></span>
+
+## Friedel pairs
+
+Detect weak oriented Friedel pairs in low-dose scanning diffraction and
+compare methods at equal false alarms (see [Friedel pairs](friedel-pairs.md)).
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.friedel_pairs
+
+.. autosummary::
+   :nosignatures:
+
+   HarmonicParams
+   HarmonicPrep
+   LivePairDetector
+   PolarTransform
+   agreement
+   antisymmetric_false_alarm
+   angle_error
+   angle_of_bin
+   anisotropy
+   band_px
+   band_z
+   beam_centers
+   fold
+   glrt
+   glrt2
+   glrt_antisymmetric
+   glrt_multi
+   harmonic_prep
+   harmonics
+   inject
+   injection_benchmark
+   injection_grid
+   isotropic_level
+   noise_factor
+   phi_bins
+   polar_cube
+   polar_peaks
+   recovery
+   run_methods
+   separation_deg
+   smoothing_sumw2
+   threshold
+   var_factor
+   vdf
+   vdf_noise
+   zb_features
+
+.. raw:: html
+
+   <span id="HarmonicParams"></span>
+
+.. autoclass:: HarmonicParams
+   :members:
+
+.. raw:: html
+
+   <span id="HarmonicPrep"></span>
+
+.. autoclass:: HarmonicPrep
+   :members:
+
+.. raw:: html
+
+   <span id="LivePairDetector"></span>
+
+.. autoclass:: LivePairDetector
+   :members:
+
+.. raw:: html
+
+   <span id="PolarTransform"></span>
+
+.. autoclass:: PolarTransform
+   :members:
+
+.. raw:: html
+
+   <span id="agreement"></span>
+
+.. autofunction:: agreement
+
+.. raw:: html
+
+   <span id="antisymmetric_false_alarm"></span>
+
+.. autofunction:: antisymmetric_false_alarm
+
+.. raw:: html
+
+   <span id="angle_error"></span>
+
+.. autofunction:: angle_error
+
+.. raw:: html
+
+   <span id="angle_of_bin"></span>
+
+.. autofunction:: angle_of_bin
+
+.. raw:: html
+
+   <span id="anisotropy"></span>
+
+.. autofunction:: anisotropy
+
+.. raw:: html
+
+   <span id="band_px"></span>
+
+.. autofunction:: band_px
+
+.. raw:: html
+
+   <span id="band_z"></span>
+
+.. autofunction:: band_z
+
+.. raw:: html
+
+   <span id="beam_centers"></span>
+
+.. autofunction:: beam_centers
+
+.. raw:: html
+
+   <span id="fold"></span>
+
+.. autofunction:: fold
+
+.. raw:: html
+
+   <span id="glrt"></span>
+
+.. autofunction:: glrt
+
+.. raw:: html
+
+   <span id="glrt2"></span>
+
+.. autofunction:: glrt2
+
+.. raw:: html
+
+   <span id="glrt_antisymmetric"></span>
+
+.. autofunction:: glrt_antisymmetric
+
+.. raw:: html
+
+   <span id="glrt_multi"></span>
+
+.. autofunction:: glrt_multi
+
+.. raw:: html
+
+   <span id="harmonic_prep"></span>
+
+.. autofunction:: harmonic_prep
+
+.. raw:: html
+
+   <span id="harmonics"></span>
+
+.. autofunction:: harmonics
+
+.. raw:: html
+
+   <span id="inject"></span>
+
+.. autofunction:: inject
+
+.. raw:: html
+
+   <span id="injection_benchmark"></span>
+
+.. autofunction:: injection_benchmark
+
+.. raw:: html
+
+   <span id="injection_grid"></span>
+
+.. autofunction:: injection_grid
+
+.. raw:: html
+
+   <span id="isotropic_level"></span>
+
+.. autofunction:: isotropic_level
+
+.. raw:: html
+
+   <span id="noise_factor"></span>
+
+.. autofunction:: noise_factor
+
+.. raw:: html
+
+   <span id="phi_bins"></span>
+
+.. autofunction:: phi_bins
+
+.. raw:: html
+
+   <span id="polar_cube"></span>
+
+.. autofunction:: polar_cube
+
+.. raw:: html
+
+   <span id="polar_peaks"></span>
+
+.. autofunction:: polar_peaks
+
+.. raw:: html
+
+   <span id="recovery"></span>
+
+.. autofunction:: recovery
+
+.. raw:: html
+
+   <span id="run_methods"></span>
+
+.. autofunction:: run_methods
+
+.. raw:: html
+
+   <span id="separation_deg"></span>
+
+.. autofunction:: separation_deg
+
+.. raw:: html
+
+   <span id="smoothing_sumw2"></span>
+
+.. autofunction:: smoothing_sumw2
+
+.. raw:: html
+
+   <span id="threshold"></span>
+
+.. autofunction:: threshold
+
+.. raw:: html
+
+   <span id="var_factor"></span>
+
+.. autofunction:: var_factor
+
+.. raw:: html
+
+   <span id="vdf"></span>
+
+.. autofunction:: vdf
+
+.. raw:: html
+
+   <span id="vdf_noise"></span>
+
+.. autofunction:: vdf_noise
+
+.. raw:: html
+
+   <span id="zb_features"></span>
+
+.. autofunction:: zb_features
+
+```
+
+### Friedel pairs: constants
+
+The method names of `run_methods` and the defaults of the pair template.
+
+```{eval-rst}
+.. currentmodule:: scatterem.reconstruction.crystallography.friedel_pairs.methods
+
+.. autodata:: METHODS
+
+.. autodata:: MATCHED
+
+.. autodata:: ALL_METHODS
+
+.. currentmodule:: scatterem.reconstruction.crystallography.friedel_pairs.glrt
+
+.. autodata:: ARC_DEG
+
+.. autodata:: SQ
+
+.. autodata:: MW
+
+.. autodata:: ALPHA_DEFAULT
+```
+
 <span id="kinematic-diffraction"></span>
 
 ## Kinematic diffraction

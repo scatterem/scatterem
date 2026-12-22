@@ -16,7 +16,7 @@
   <a href="https://github.com/scatterem/scatterem/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-green" alt="Licence"></a>
 </p>
 
-scatterem holds the reference implementations of five published methods in
+scatterem holds the reference implementations of six published methods in
 electron scattering. Each method comes with its paper, its data and the scripts
 or notebooks that make the paper's figures.
 
@@ -27,6 +27,7 @@ or notebooks that make the paper's figures.
 | **Elastic PRISM** | Simulates 4D-STEM with the plane-wave and the beam-partitioned scattering matrix. | as used in the BiP-PRISM paper |
 | **Mixed-state ptychography** | Reconstructs a 2D object and a mixed-state probe with probe modes by second-order minibatch solvers, and measures the probe's orbital angular momentum spectrum and density matrix. | S. You *et al.*, arXiv:2608.05749 (2026), [doi:10.48550/arXiv.2608.05749](https://doi.org/10.48550/arXiv.2608.05749) |
 | **ACOM** | Maps crystal orientations from sparse Bragg peak lists by analytic azimuthal-harmonic correlation against kinematic templates, with sub-grid refinement, for precession and non-precession 4D-STEM and for 4D-STEM in the SEM. | S. You *et al.*, *Automated crystal orientation mapping by analytic azimuthal-harmonic correlation of sparse Bragg peak lists* (preprint, [arXiv:2612.06060](https://doi.org/10.48550/arXiv.2612.06060)); figure notebooks in [acom2d-reproduce](https://github.com/ECLIPSE-Lab/acom2d-reproduce) |
+| **Friedel-pair detection** | Finds weak oriented Friedel pairs in low-dose scanning diffraction of semicrystalline films (radial harmonics, a likelihood-ratio test for one or two pairs, and the published virtual dark-field and peak-finding references) and compares them at equal false alarms. | M. Wu *et al.*, *Mapping nanodomains with weak reflections in low-dose 4D-SCED of organic solar-cell blends by energy filtering and noise-normalized methods* (preprint, [arXiv:2612.34810](https://doi.org/10.48550/arXiv.2612.34810)) |
 
 ```bash
 pip install scatterem                                # FF-STEM and elastic PRISM
@@ -41,6 +42,11 @@ CC=g++ pip install "scatterem[eels]" gpaw-data       # adds GPAW wavefunctions f
   Four molab notebooks reproduce the ACOM figures of the paper (Figs. 4-7).
   The [acom2d-reproduce](https://github.com/ECLIPSE-Lab/acom2d-reproduce)
   repository has them and their "Open in molab" links.
+- **Friedel pairs:** the API is in
+  `scatterem.reconstruction.crystallography.friedel_pairs`
+  ([method page](https://scatterem.github.io/scatterem/docs/friedel-pairs.html)).
+  Three gallery notebooks apply it to the energy-filtered 4D-SCED scans of the
+  paper, and `examples/friedel_pairs_synthetic.py` runs on a CPU without data.
 
 ## Install
 
@@ -72,9 +78,9 @@ The scripts are in this repository, not in the PyPI package. Clone the
 repository at the release tag and install the same release from PyPI:
 
 ```bash
-git clone --branch v0.6.0 https://github.com/scatterem/scatterem
+git clone --branch v0.7.0 https://github.com/scatterem/scatterem
 cd scatterem
-pip install scatterem==0.6.0
+pip install scatterem==0.7.0
 ```
 
 Each script downloads its dataset on the first run from the

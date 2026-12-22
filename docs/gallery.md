@@ -1,24 +1,25 @@
 # Example gallery
 
-The gallery has 13 cards. Twelve are marimo notebooks in the folder
-`notebooks/` of the repository, and one is a script in `examples/`. molab, the
+The gallery has 17 cards. Fifteen are marimo notebooks in the folder
+`notebooks/` of the repository, and two are scripts in `examples/`. molab, the
 free hosted notebook service of marimo, opens each notebook from GitHub and
-runs it on a GPU:
+runs it:
 
 1. Click the molab badge of the card.
-2. Switch on the GPU in the notebook specs.
+2. Switch on the GPU in the notebook specs (the Friedel-pair notebooks run
+   on the CPU and need no GPU).
 3. Run all cells.
 
-Each notebook installs `scatterem==0.6.0` from PyPI (the PEP 723 header of the
+Each notebook installs `scatterem==0.7.0` from PyPI (the PEP 723 header of the
 file), so you need no account, token or local install. Each notebook explains
 what it shows, what to look at, and how its numbers differ from the paper. Its
 controls (sliders, switches and menus) change the calculation. The image of a
 notebook card is a figure of the notebook, made with the default controls.
 
 The footer of a notebook card gives the file, the runtime, the peak GPU memory
-(`GPU`) and the size of the data that the notebook downloads (`download`).
-The script card has no image and no measured numbers; it says where the script
-runs. See [About the numbers](#about-the-numbers) for how we measured them.
+(`GPU`) or, for a CPU notebook, the peak memory (`RAM`), and the size of the
+data that the notebook downloads (`download`). A script card has no image and
+no measured numbers; it says where the script runs. See [About the numbers](#about-the-numbers) for how we measured them.
 
 ## FF-STEM
 
@@ -112,7 +113,7 @@ solve, the purity, the OAM spectrum and the OAM density matrix.
 :::
 
 :::{grid-item-card} Synthetic vortex state
-:link: https://github.com/scatterem/scatterem/blob/v0.6.0/examples/vortex_secant_gd.py
+:link: https://github.com/scatterem/scatterem/blob/v0.7.0/examples/vortex_secant_gd.py
 
 A script, not a notebook: a two-mode vortex probe on a weak phase object,
 reconstructed with `secant_gd`, one mode then three. It runs on a CPU in a
@@ -201,6 +202,69 @@ time against scan, at reduced ranges.
 :::
 ::::
 
+## Friedel pairs in energy-filtered 4D-SCED
+
+Paper: M. Wu, I. Kraus, K. Dengel, P. Pelz, E. Spiecker, *Mapping nanodomains
+with weak reflections in low-dose 4D-SCED of organic solar-cell blends by
+energy filtering and noise-normalized methods* (preprint,
+[arXiv:2612.34810](https://doi.org/10.48550/arXiv.2612.34810), 2026). Data: the four
+P3HT:PC₇₁BM scans of the paper (annealed and as-cast film, each zero-loss
+filtered and unfiltered at equal dose), on Zenodo under
+[10.5281/zenodo.25399416](https://doi.org/10.5281/zenodo.25399416) with the licence CC-BY-4.0.
+The notebooks download lossless copies from the Hugging Face dataset
+[philipp-pelz/public-4dstem](https://huggingface.co/datasets/philipp-pelz/public-4dstem)
+and check them by sha256. The page [Friedel pairs](friedel-pairs.md) explains
+the method. The notebooks use numpy and scipy only and run on the CPU.
+
+::::{grid} 1 2 3 3
+:gutter: 3
+
+:::{grid-item-card} Filtered against unfiltered
+:img-top: images/gallery/sced_energy_filter.png
+:img-alt: Orientation maps of the (100) Friedel pairs that the GLRT detects in the filtered and the unfiltered scan of annealed P3HT:PC71BM
+
+The annealed film at equal dose: calibration on the π–π reflection, the
+background that the filter removes, and four methods at 1 % false alarms
+(Figs. 1–5, Tables 2–3).
++++
+[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/scatterem/scatterem/blob/main/notebooks/sced_energy_filter.py)
+`sced_energy_filter.py` · 4.4 min · RAM 13.2 GiB · download 0.55 GB
+:::
+
+:::{grid-item-card} Injection benchmark
+:img-top: images/gallery/sced_injection.png
+:img-alt: Recovery of injected Friedel pairs against their amplitude for four methods, filtered and unfiltered
+
+Synthetic pairs of known orientation added to the measured scans: how weak
+a pair each method recovers, filtered and unfiltered (Table 4).
++++
+[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/scatterem/scatterem/blob/main/notebooks/sced_injection.py)
+`sced_injection.py` · 6.6 min · RAM 13.2 GiB · download 0.55 GB
+:::
+
+:::{grid-item-card} As-cast film, overlapping crystallites
+:img-top: images/gallery/sced_ascast_overlap.png
+:img-alt: Histogram of the angle between two Friedel pairs found in one pattern, annealed and as-cast film
+
+The as-cast film, filtered and unfiltered, and a second Friedel pair in one
+pattern found by `glrt2` (Figs. 6–7).
++++
+[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/scatterem/scatterem/blob/main/notebooks/sced_ascast_overlap.py)
+`sced_ascast_overlap.py` · 5.7 min · RAM 14.8 GiB · download 0.73 GB
+:::
+
+:::{grid-item-card} Synthetic Friedel pairs
+:link: https://github.com/scatterem/scatterem/blob/v0.7.0/examples/friedel_pairs_synthetic.py
+
+A script, not a notebook: weak pairs and crossing pairs added to a synthetic
+low-dose cube, found by every method at 1 % false alarms. It runs on a CPU
+in a few minutes. Run `python examples/friedel_pairs_synthetic.py` in a
+clone of the repository.
++++
+`examples/friedel_pairs_synthetic.py` · CPU · no download
+:::
+::::
+
 ## About the numbers
 
 We measured the runtime and the peak GPU memory on an NVIDIA RTX PRO 6000
@@ -211,7 +275,10 @@ the last cell, with `scatterem` 0.5.1). It includes the imports and the
 first-use compilation of the GPU kernels. It does not include the installation
 on molab or the dataset download (the data were already on disk). The peak
 memory is `torch.cuda.max_memory_allocated` at the end of the notebook; every
-notebook prints it in its last cell.
+notebook prints it in its last cell. The Friedel-pair notebooks run on the
+CPU: we measured them with `scatterem` 0.7.0 (2026-12-18) on 20 cores of
+an Intel Xeon Gold 6326 node, with the data already on disk. `RAM` is the
+peak resident memory of the notebook process.
 
 The FF-STEM figure notebooks use the calls and parameters of the figure scripts
 (see [Run the paper's figure scripts](figures.md)). With the default controls,

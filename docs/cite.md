@@ -51,6 +51,19 @@ The repository
 [acom2d-reproduce](https://github.com/ECLIPSE-Lab/acom2d-reproduce) gives its
 reference and the notebooks that reproduce its Figs. 4-7.
 
+The detection of weak Friedel pairs
+(`scatterem.reconstruction.crystallography.friedel_pairs`) is described in:
+
+> M. Wu, I. Kraus, K. Dengel, P. Pelz, E. Spiecker.
+> *Mapping nanodomains with weak reflections in low-dose 4D-SCED of organic
+> solar-cell blends by energy filtering and noise-normalized methods.*
+> arXiv:2612.34810 (2026).
+> [doi:10.48550/arXiv.2612.34810](https://doi.org/10.48550/arXiv.2612.34810)
+
+This paper is a preprint. Cite the journal version when it is published.
+
+The gallery has three notebooks that apply it to the scans of this paper.
+
 ## BibTeX
 
 The entries below hold the metadata of `CITATION.cff` in the repository.
@@ -115,9 +128,15 @@ licence CC-BY-4.0. If you use them, cite the record as well as the paper.
 The data of the ACOM paper are on Zenodo, one record per specimen. The
 README of acom2d-reproduce lists them.
 
+The four 4D-SCED scans of the energy-filtering paper (annealed and as-cast
+P3HT:PC₇₁BM, each filtered and unfiltered) and the paper's analysis scripts
+are on Zenodo under
+[10.5281/zenodo.25399416](https://doi.org/10.5281/zenodo.25399416), with the licence CC-BY-4.0. The gallery notebooks download
+lossless copies from the Hugging Face dataset `philipp-pelz/public-4dstem`.
+
 ## Scope
 
-Five things live here, and each comes with its own paper:
+Six things live here, and each comes with its own paper:
 
 - the FF-STEM reconstruction pipeline: direct ptychography, tilt-corrected dark
   field, their fusion, and the calibration and I/O they need;
@@ -126,7 +145,9 @@ Five things live here, and each comes with its own paper:
 - mixed-state ptychography with second-order solvers, and the probe and
   orbital angular momentum diagnostics;
 - automated crystal orientation mapping (ACOM) from sparse Bragg peak
-  lists.
+  lists;
+- detection of weak Friedel pairs in low-dose scanning diffraction
+  (energy-filtered 4D-SCED).
 
 The wider `scatterem` codebase covers more. Those parts come with their own
 publications and are released with them.

@@ -6,9 +6,11 @@ message: >-
   paper instead, work using the mixed-state ptychography should cite the
   You et al. preprint arXiv:2608.05749, and work using the automated crystal
   orientation mapping (ACOM) should cite the You et al. preprint
-  arXiv:2612.06060; all three are listed under references.
+  arXiv:2612.06060, and work using the detection of weak Friedel pairs
+  (friedel_pairs) should cite the Wu et al. paper on energy-filtered 4D-SCED;
+  all four are listed under references.
 title: "scatterem"
-version: 0.6.0
+version: 0.7.0
 abstract: >-
   Direct (single-side-band) ptychography, tilt-corrected dark-field imaging, and
   their SSNR-weighted Wiener fusion for 4D-STEM data; and forward simulation of
@@ -32,6 +34,7 @@ authors:
     given-names: Sihan
   - family-names: Wu
     given-names: Mingjian
+    orcid: "https://orcid.org/0000-0003-2113-0245"
   - family-names: Pelz
     given-names: Philipp
     email: philipp.pelz@fau.de
@@ -160,3 +163,25 @@ references:
         given-names: Erdmann
       - family-names: Pelz
         given-names: Philipp M.
+  # The energy-filtered 4D-SCED paper. Cite this one for work using
+  # scatterem.reconstruction.crystallography.friedel_pairs. arXiv, announced
+  # 2026-12-22.
+  - type: article
+    title: "Mapping nanodomains with weak reflections in low-dose 4D-SCED of organic solar-cell blends by energy filtering and noise-normalized methods"
+    journal: "arXiv preprint"
+    year: 2026
+    doi: 10.48550/arXiv.2612.34810
+    identifiers:
+      - type: other
+        value: "arXiv:2612.34810"
+    authors:
+      - family-names: Wu
+        given-names: Mingjian
+      - family-names: Kraus
+        given-names: Irene
+      - family-names: Dengel
+        given-names: Konstantin
+      - family-names: Pelz
+        given-names: Philipp
+      - family-names: Spiecker
+        given-names: Erdmann

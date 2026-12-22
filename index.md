@@ -93,6 +93,18 @@ Figure notebooks:
 +++
 [API reference](docs/api.md#acom)
 :::
+
+:::{grid-item-card} Friedel pairs
+Finds weak oriented Friedel pairs in low-dose scanning diffraction and
+compares methods at equal false alarms.
+
+M. Wu *et al.*, *Mapping nanodomains with weak reflections in low-dose
+4D-SCED of organic solar-cell blends by energy filtering and
+noise-normalized methods* (preprint,
+[arXiv:2612.34810](https://doi.org/10.48550/arXiv.2612.34810), 2026)
++++
+[Friedel pairs](docs/friedel-pairs.md)
+:::
 ::::
 
 ```bash
@@ -122,6 +134,7 @@ docs/ffstem
 docs/calibration
 Figure scripts <docs/figures>
 docs/mixed-state
+docs/friedel-pairs
 docs/eels
 docs/bip-prism
 docs/prism
