@@ -10,7 +10,7 @@ runs it:
    on the CPU and need no GPU).
 3. Run all cells.
 
-Each notebook installs `scatterem==0.7.0` from PyPI (the PEP 723 header of the
+Each notebook installs `scatterem==0.7.1` from PyPI (the PEP 723 header of the
 file), so you need no account, token or local install. Each notebook explains
 what it shows, what to look at, and how its numbers differ from the paper. Its
 controls (sliders, switches and menus) change the calculation. The image of a
@@ -113,7 +113,7 @@ solve, the purity, the OAM spectrum and the OAM density matrix.
 :::
 
 :::{grid-item-card} Synthetic vortex state
-:link: https://github.com/scatterem/scatterem/blob/v0.7.0/examples/vortex_secant_gd.py
+:link: https://github.com/scatterem/scatterem/blob/v0.7.1/examples/vortex_secant_gd.py
 
 A script, not a notebook: a two-mode vortex probe on a weak phase object,
 reconstructed with `secant_gd`, one mode then three. It runs on a CPU in a
@@ -254,7 +254,7 @@ pattern found by `glrt2` (Figs. 6–7).
 :::
 
 :::{grid-item-card} Synthetic Friedel pairs
-:link: https://github.com/scatterem/scatterem/blob/v0.7.0/examples/friedel_pairs_synthetic.py
+:link: https://github.com/scatterem/scatterem/blob/v0.7.1/examples/friedel_pairs_synthetic.py
 
 A script, not a notebook: weak pairs and crossing pairs added to a synthetic
 low-dose cube, found by every method at 1 % false alarms. It runs on a CPU

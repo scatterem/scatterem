@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.1 — EELS maps of thick specimens
+
+- Fix the intensity of `PrismEelsSimulator.eels_map` and `qeels`, and of
+  `prism_eels_image` below them. Earlier versions gave too little signal
+  for atoms deep in the specimen: 6 % at 51 Å and 19 % at 203 Å for Ti L in
+  SrTiO₃ [001] at 200 kV. The map now equals the sum of `eels_cube` over the
+  collection aperture.
+- `prism_eels_image` now also takes absorbing transmission functions.
+- `eels_cube`, elastic PRISM and all other functions do not change.
+
 ## 0.7.0 — Friedel pairs
 
 - Add the detection of weak oriented Friedel pairs in low-dose scanning

@@ -38,7 +38,8 @@ scan is synthesised afterwards by the same coefficients that formed it. For a
 detector-integrated map $\mathcal{S}_2$ can be built once per slice as a
 *transpose* multislice of the detector-accepted output beams — by reciprocity,
 running the detector backwards is the same calculation as running the source
-forwards — and then reused across every atom in that slice. The per-scan exit
+forwards — and then reused across every atom in that slice. (Before v0.7.1, this
+step lost signal from deep atoms: see [the fix](eels.md#fixed-in-v071-atoms-deep-in-the-specimen).) The per-scan exit
 propagation disappears entirely. This is the dual-matrix algorithm of Brown,
 Ciston & Ophus.
 

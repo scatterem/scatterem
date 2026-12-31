@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "scatterem==0.7.0",
+#     "scatterem==0.7.1",
 #     "marimo==0.25.2",
 #     "matplotlib>=3.10",
 #     "numpy>=2.1.0",
@@ -442,8 +442,8 @@ def _(mo):
       values differ from the paper. Compare the relative quantities: the
       error and the integrated ratio.
     - **Hydrogenic instead of GPAW states.** With the hydrogenic states and
-      the v0.4 setup, the errors are about 1-2 % for Sr L, La M, Al K and
-      O K, and about 0.24 % for Ti L. The paper gives 0.10-0.78 % with GPAW.
+      the v0.7.1 setup, the errors are about 1.2-2.4 % for Sr L, La M, Al K
+      and O K, and about 0.26 % for Ti L. The paper gives 0.10-0.78 % with GPAW.
       The integrated ratios stay within 2 % of 1 (paper: within 0.3 %).
       Install GPAW to compare at the paper's physics.
     - **Same specimen.** The notebook builds the specimen from the recipe of

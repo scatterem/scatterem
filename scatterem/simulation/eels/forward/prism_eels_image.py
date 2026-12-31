@@ -922,7 +922,7 @@ def prism_eels_image(
     probe_q : Tensor (Ny, Nx)
         Probe-forming aperture in reciprocal space (complex).
     transmissions : Tensor (NZ, Ny, Nx)
-        Elastic transmission functions (``|T| = 1``; no absorption).
+        Elastic transmission functions, also band-limited or absorbing ones.
     transition_potentials : TransitionPotentials
         Transition potentials (``.array`` (n_trans, Ny, Nx), centred at origin).
     sites : ndarray (Nsite, 3)

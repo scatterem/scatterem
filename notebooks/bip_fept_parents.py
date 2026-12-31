@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "scatterem==0.7.0",
+#     "scatterem==0.7.1",
 #     "marimo==0.25.2",
 #     "matplotlib>=3.10",
 #     "numpy>=2.1.0",
@@ -510,8 +510,8 @@ def _(mo):
     The trend is the same as in the paper: the error falls by two orders of
     magnitude from 2 to 12 rings, and the partitioned calls need a fraction
     of the memory of the reference. With the default settings (936² grid,
-    94 × 94 scan, *f* = 8, hydrogenic states), the errors are about 1.5
-    times those of the paper: about 11.7, 2.4, 0.63 and 0.11 % for 2, 4, 8
+    94 × 94 scan, *f* = 8, hydrogenic states), the errors are 1.5 to 1.7
+    times those of the paper: about 12.1, 2.6, 0.68 and 0.12 % for 2, 4, 8
     and 12 rings, against 7.88, 1.60, 0.45 and 0.08 % in the paper. The
     values are not the same, for these reasons:
 
@@ -526,7 +526,8 @@ def _(mo):
        scale. A relative error does not depend on this scale.
     3. **Specimen setup.** Version 0.4 builds the projected potentials,
        the transmission functions and the probe with its own physics layer.
-       The paper used the code of its time.
+       The paper used the code of its time. Since version 0.7.1, the atoms
+       deep in the particle also give their full signal.
     4. **Grid and scan.** If you select the 480² grid or the 47 × 47 scan,
        the pixels are 0.2 Å and the scan steps are 2 Å. The aperture then
        holds the same beams, but the crop window has fewer pixels.

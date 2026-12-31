@@ -263,10 +263,10 @@ The `wavefunctions` option selects the source. Pass it through
 GPAW is an optional extra, because it is GPL-licensed and a large install. The
 `eels` extra installs it. pip builds GPAW from source, and the build needs a
 C++ compiler (see [Installation](install.md)). The line below pins
-scatterem 0.7.0, a release that gives the numbers on this page:
+scatterem 0.7.1, a release that gives the numbers on this page:
 
 ```bash
-CC=g++ pip install "scatterem[eels]==0.7.0" gpaw-data
+CC=g++ pip install "scatterem[eels]==0.7.1" gpaw-data
 ```
 
 :::{admonition} Without GPAW, the numbers change
@@ -395,6 +395,33 @@ you build the specimen with v0.4, through the new physics base layer
   first ablation arm, which v0.3 and v0.4 do not have, so the first arm above
   (48.09 %) comes from the paper's kernels with the v0.4 transition
   potentials. With v0.4 you get the numbers above, not the printed ones.
+
+(eels-fix-071)=
+### Fixed in v0.7.1: atoms deep in the specimen
+
+Before v0.7.1, `eels_map`, `qeels` and `prism_eels_image` gave too little
+signal for atoms deep in the specimen. The detector matrix $\mathcal{S}_2$ is
+built once for all slices, and the front slices are then removed one by one. The code
+removed a slice with the complex conjugate of its transmission function $T$.
+This is correct only for $|T| = 1$, but the simulator limits the bandwidth of
+$T$, so $|T|$ is between 0.97 and 1.03 for SrTiO₃. v0.7.1 divides by $T$.
+
+- **Size of the error.** For Ti L in SrTiO₃ [001] at 200 kV, with a 20 mrad
+  aperture, the signal of the atoms at the exit surface was too low by 6 % for
+  51 Å and by 19 % for 203 Å. The whole map was too low by about 2 % and 7 %.
+  Edges with a wide angular distribution lose more: for La M in 23 Å of
+  LaAlO₃/SrTiO₃ at 300 kV, a map was too low by 9 %.
+- **Check.** The map now equals the sum of `eels_cube` over the aperture.
+  Before, it did so for thin specimens only.
+- **What does not change.** `eels_cube`, elastic PRISM, the run time (at most a
+  few percent for a large detector) and the memory.
+- **Partitioning errors.** They compare two maps with the same error, so they
+  change little. The numbers for v0.4 in the section above are from before the
+  fix.
+- **The BiP-PRISM paper.** Its maps come from the code before the fix. With
+  the fix, the FePt map (9.8 nm, *f* = 8) has 2 % more signal, and its
+  partitioning error with 4 parent rings is 1.8 % instead of 1.6 %. The
+  conclusions of the paper on accuracy, memory and time do not change.
 
 The code caches computed wavefunctions on disk, keyed by their physical
 parameters, so a re-run does not repeat the atomic calculations. Set

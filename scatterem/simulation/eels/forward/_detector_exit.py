@@ -9,7 +9,7 @@ Code motion out of that module, plus ``mag_preserve``, the ``dechirp``
 partitioned branch (see :class:`DetectorExitSMatrix`), and the corrected
 de-tilt sign of that branch. Nothing here reassociates a sum or changes a
 tensor's shape or strides, so the bit-identity contracts the contraction body
-documents are unaffected; the unpartitioned path is unchanged.
+documents are unaffected. The slice walk itself is in ``_detector_walk``.
 """
 
 from __future__ import annotations
@@ -21,63 +21,16 @@ import numpy as np
 import torch
 from torch import Tensor
 
-from scatterem.physics.propagation import _mul_kernel, _scaled_propagator, propagate
-from scatterem.simulation._wave.exit_walk import _unit_transmission_slices
 from scatterem.simulation._wave.focal_reference import (
     _focal_slices,
     _FocalReferenceMixin,
 )
 from scatterem.simulation._wave.prism_beams import _partition_weights
 
-
-def _conj_propagate(waves: Tensor, kernel: Tensor) -> Tensor:
-    """Inverse Fresnel step ``ifft(fft(.) * conj(kernel))`` (kernel is even).
-
-    ``ifft2``'s default ``norm="backward"`` applies its ``1/(MY*MX)`` as a
-    SEPARATE full-stack pass after the transform: at the live
-    ``r7_eels/large/image`` shape ((37, 256, 256) complex64, 18.50 MiB) the
-    inverse costs 0.1757 ms against the forward's 0.1175, and the 0.0582 ms
-    difference is 16.3 % of the 0.3562 ms round trip.
-    :func:`~scatterem.physics.propagation.propagate` already
-    deletes exactly that pass by transforming with ``norm="forward"`` and
-    folding the scale into the propagator plane instead -- one pass over a
-    single ``(MY, MX)`` plane, and through :func:`_scaled_propagator`'s memo
-    only on the first call for a given propagator.  Its docstring records that
-    the fold was deliberately kept out of ``propagator_kernel`` *because this
-    function normalises its own inverse with the same kernel*; this is that
-    fold, made on this side.
-
-    The fold is taken ONLY when ``MY*MX`` is a power of two, because that is
-    exactly when it is BIT-EXACT rather than merely equivalent: scaling the
-    plane by ``1/(MY*MX)`` is then a lossless binary exponent shift, so
-    ``x * (conj(k)/n)`` and ``(x * conj(k))/n`` round identically.  Measured at
-    256 px (``n = 65536``): ``torch.equal`` True and the round trip goes
-    0.3562 -> 0.2958 ms = **1.2043x**, worth 1.0405x on ``large/image`` where
-    this leg is 23 % of the row.  At 192 px (``n = 36864 = 2**12 * 9``) the same
-    fold is worth more still (1.3049x) but moves the result by 2.3e-7 of peak,
-    which this target's sha256 digest gate would -- correctly -- refuse, so the
-    shipped out-of-place spelling is kept there.  It is also kept for the
-    autograd path, where ``_mul_kernel``'s in-place write would clobber a value
-    the graph needs.
-    """
-    n = int(waves.shape[-2]) * int(waves.shape[-1])
-    if n & (n - 1) == 0 and not (
-        kernel.requires_grad or (torch.is_grad_enabled() and waves.requires_grad)
-    ):
-        return torch.fft.ifft2(
-            _mul_kernel(
-                torch.fft.fft2(waves, dim=(-2, -1)),
-                _scaled_propagator(kernel, n).conj(),
-            ),
-            dim=(-2, -1),
-            norm="forward",
-        )
-    return torch.fft.ifft2(
-        torch.fft.fft2(waves, dim=(-2, -1)) * kernel.conj(), dim=(-2, -1)
-    )
+from ._detector_walk import _DetectorWalk
 
 
-class DetectorExitSMatrix(_FocalReferenceMixin):
+class DetectorExitSMatrix(_DetectorWalk, _FocalReferenceMixin):
     """S2: columns are detector-output beams back-propagated to the current slice.
 
     ``S2_d(r)`` is the adjoint (transpose) multislice of the conjugate detector
@@ -101,7 +54,8 @@ class DetectorExitSMatrix(_FocalReferenceMixin):
         ``(ndet, 2)``, integer dtype.
     transmissions : Tensor
         Per-slice transmission functions, shape ``(nz, ny, nx)``, complex dtype;
-        determines the grid shape and the build device/dtype.
+        determines the grid shape and the build device/dtype. ``|T|`` may differ
+        from 1 (band limit, absorption).
     kernel : Tensor
         Fresnel propagator kernel for one slice step, shape ``(ny, nx)``, complex
         dtype.
@@ -181,56 +135,8 @@ class DetectorExitSMatrix(_FocalReferenceMixin):
             self._dechirp = False
         self._build_signed = build_signed.to(device)
 
-        # Conjugate plane waves e_d*(r) = exp(-2pi i g_d . r / N) for the build beams.
-        ry = torch.arange(ny, device=device, dtype=torch.float64).view(1, ny, 1)
-        rx = torch.arange(nx, device=device, dtype=torch.float64).view(1, 1, nx)
-        gy = self._build_signed[:, 0]
-        gx = self._build_signed[:, 1]
-        v = torch.exp(
-            -2j * pi * (gy[:, None, None] * ry / ny + gx[:, None, None] * rx / nx)
-        ).to(dtype)
-
-        # A slice whose transmission function is exactly ``1 + 0j`` has an identity
-        # multiply, so BOTH walks of this matrix skip it -- bit-identically, and the
-        # multiply is a full out-of-place pass over the ``(ndet, Ny, Nx)`` stack.
-        # ``ScatteringMatrix.advance_to`` has done this since it shipped; this is the
-        # same mechanism on the one S-matrix in the package that never got it, and it
-        # fires twice per slice here because this matrix walks the chain twice (the
-        # backward build below and :meth:`peel_to`'s forward re-walk).  The
-        # propagation is *not* skipped, for the reason
-        # :func:`~scatterem.simulation._wave.exit_walk._slice_exit_wave`
-        # records: composing two Fresnel kernels is not the same float as applying
-        # them either side of an FFT round trip.
-        self._unit_slices = _unit_transmission_slices(transmissions)
-
-        # Transpose multislice from exit back to slice 0 (adjoint of forward_exit:
-        # transmit at every slice, propagate between, in reverse slice order).
-        u = v
-        for j in range(nz - 1, -1, -1):
-            if not self._unit_slices[j]:
-                u = u * transmissions[j]
-            if j > 0:
-                u = propagate(u, kernel)
-        self.S = u  # (n_build, ny, nx): ndet columns, or Bp parents if partitioned
-        self._start = 0
-
-    def peel_to(self, start: int) -> None:
-        """Advance the start slice to ``start`` (remove front slices, reused S2).
-
-        Parameters
-        ----------
-        start : int
-            Target starting slice index; must be >= the current start slice, since
-            slices already peeled off cannot be restored.
-        """
-        for j in range(self._start, start):
-            w = (
-                self.S
-                if self._unit_slices[j]
-                else self.S * self.transmissions[j].conj()
-            )
-            self.S = _conj_propagate(w, self.kernel)
-        self._start = start
+        # S: (n_build, ny, nx), ndet columns, or Bp parents if partitioned.
+        self._init_walk(build_signed)
 
     def _vacuum_phase(self, beams: Tensor, n_steps: int) -> Tensor:
         """Phase a beam's column accumulates over ``n_steps`` vacuum Fresnel steps.

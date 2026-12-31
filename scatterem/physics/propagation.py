@@ -185,7 +185,7 @@ def propagate(waves: Tensor, kernel: Tensor) -> Tensor:
     memory-bandwidth-bound (the broadcast multiply alone
     runs at 87.6 % of this card's peak), so that removed pass is ~16 % of it.
     Deliberately NOT folded into ``propagator_kernel``: that is public API, and
-    ``_detector_exit._conj_propagate`` normalises its own inverse transform
+    ``_detector_walk._conj_propagate`` normalises its own inverse transform
     with the same kernel.
 
     Do NOT try to fold this round trip onto ``waves`` with ``out=``.  Both

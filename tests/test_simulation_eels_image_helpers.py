@@ -19,10 +19,10 @@ from scatterem.physics.fourier import fourier_shift
 from scatterem.physics.propagation import propagator_kernel
 from scatterem.simulation._wave.exit_walk import _slice_exit_wave
 from scatterem.simulation.eels.forward._detector_exit import (
-    _conj_propagate,
     _periodic_window,
     _periodic_window_stack,
 )
+from scatterem.simulation.eels.forward._detector_walk import _conj_propagate
 from scatterem.simulation.eels.forward.prism_eels_image import (
     DetectorExitSMatrix,
     _coeff_stack_or_none,
